@@ -1,0 +1,476 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #0a0916;
+  color: #ffffff;
+
+  overflow-y: auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 24px 20px 18px;
+
+  flex-shrink: 0;
+
+  h1 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #191827;
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 0 20px 28px;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 15px;
+
+  border: 1px solid #292737;
+  border-radius: 18px;
+
+  background: #141320;
+}
+
+/* ==========================================
+   ROUTE
+========================================== */
+
+.route {
+  display: flex;
+
+  gap: 13px;
+}
+
+.routeIndicator {
+  width: 12px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-top: 4px;
+}
+
+.pickupDot,
+.dropDot {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+.pickupDot {
+  background: #10b981;
+}
+
+.dropDot {
+  background: #ef4444;
+}
+
+.routeLine {
+  width: 2px;
+  height: 30px;
+
+  background: #393747;
+}
+
+.routeDetails {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.label {
+  margin: 0 0 4px;
+
+  color: #777487;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+.value {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  font-weight: 600;
+}
+
+/* ==========================================
+   RIDE TYPE
+========================================== */
+
+.rideType {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.rideIcon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #1d1c2a;
+
+  font-size: 23px;
+}
+
+.rideInfo {
+  flex: 1;
+
+  p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #777487;
+
+    font-size: 10px;
+  }
+}
+
+.changeButton {
+  padding: 5px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #6366f1;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.sectionTitle {
+  margin: 0 0 12px;
+
+  color: #777487;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   FARE
+========================================== */
+
+.fareList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.fareRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 6px 0;
+
+  span {
+    color: #777487;
+
+    font-size: 12px;
+  }
+
+  strong {
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 8px;
+  padding-top: 10px;
+
+  border-top: 1px solid #292737;
+
+  span {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  strong {
+    color: #6366f1;
+
+    font-size: 19px;
+    font-weight: 800;
+  }
+}
+
+/* ==========================================
+   PAYMENT
+========================================== */
+
+.paymentList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.paymentItem {
+  width: 100%;
+
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 9px 10px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #292737;
+  border-radius: 12px;
+
+  background: #1b1a28;
+
+  color: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.paymentItem.selected {
+  border-color: #6366f1;
+
+  background: rgba(
+    99,
+    102,
+    241,
+    0.06
+  );
+}
+
+.paymentIcon {
+  font-size: 17px;
+}
+
+.paymentLabel {
+  flex: 1;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+
+  color: #6366f1;
+}
+
+/* ==========================================
+   PROMO
+========================================== */
+
+.promo {
+  height: 48px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 14px;
+
+  border: 1px solid #292737;
+  border-radius: 15px;
+
+  background: #141320;
+
+  color: #6366f1;
+}
+
+.promo input {
+  flex: 1;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 12px;
+}
+
+.promo input::placeholder {
+  color: #777487;
+}
+
+.promo button {
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #6366f1;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   CONFIRM BUTTON
+========================================== */
+
+.confirmButton {
+  width: 100%;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 2px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #4f46e5;
+
+  color: #ffffff;
+
+  font-family: "Manrope", system-ui,
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

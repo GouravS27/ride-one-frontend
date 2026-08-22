@@ -1,0 +1,296 @@
+.container {
+  position: relative;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: #0a0916;
+  color: #ffffff;
+}
+
+/* ==========================================
+   MAP
+========================================== */
+
+.map {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+}
+
+/* ==========================================
+   TOP CONTROLS
+========================================== */
+
+.topControls {
+  position: absolute;
+
+  top: 16px;
+  left: 16px;
+
+  z-index: 10;
+
+  padding-top: 10px;
+}
+
+.backButton {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 12px;
+
+  background: rgba(20, 19, 32, 0.9);
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 24px
+    rgba(0, 0, 0, 0.3);
+
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+}
+
+/* ==========================================
+   MAP LABELS
+========================================== */
+
+.pickupLabel {
+  position: absolute;
+
+  left: 16px;
+  bottom: 330px;
+
+  z-index: 10;
+}
+
+.mapLabel {
+  padding: 8px 12px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.1);
+
+  border-radius: 999px;
+
+  background: rgba(20, 19, 32, 0.9);
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  box-shadow: 0 8px 20px
+    rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(10px);
+}
+
+.destinationLabel {
+  position: absolute;
+
+  top: 150px;
+  right: 16px;
+
+  z-index: 10;
+}
+
+.destinationBadge {
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  background: #ef4444;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  box-shadow: 0 8px 20px
+    rgba(239, 68, 68, 0.25);
+}
+
+/* ==========================================
+   BOTTOM SHEET
+========================================== */
+
+.bottomSheet {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 20;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 32px 32px 0 0;
+
+  background: #141320;
+
+  box-shadow: 0 -10px 40px
+    rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   HANDLE
+========================================== */
+
+.handleWrapper {
+  display: flex;
+  justify-content: center;
+
+  padding-top: 12px;
+  margin-bottom: 16px;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #3b3948;
+}
+
+/* ==========================================
+   SHEET CONTENT
+========================================== */
+
+.sheetContent {
+  padding: 0 20px 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* ==========================================
+   ROUTE HEADER
+========================================== */
+
+.routeHeader {
+  p {
+    margin: 0 0 4px;
+
+    color: #777487;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+}
+
+/* ==========================================
+   STATS
+========================================== */
+
+.stats {
+  display: flex;
+
+  gap: 10px;
+}
+
+.stat {
+  flex: 1;
+
+  padding: 12px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #2b2939;
+  border-radius: 16px;
+
+  background: #1b1a28;
+
+  text-align: center;
+
+  strong {
+    color: #ffffff;
+
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 800;
+  }
+
+  span {
+    margin-top: 5px;
+
+    color: #777487;
+
+    font-size: 10px;
+    font-weight: 600;
+  }
+}
+
+.stat .fare {
+  color: #6366f1;
+}
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.primaryButton {
+  width: 100%;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #4f46e5;
+
+  color: #ffffff;
+
+  font-family: "Manrope", system-ui,
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

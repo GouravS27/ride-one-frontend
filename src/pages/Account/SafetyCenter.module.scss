@@ -1,0 +1,425 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  overflow: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  height: 68px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 20px;
+
+  h1 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 23px;
+    font-weight: 800;
+  }
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.headerSpacer {
+  width: 36px;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 20px 30px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================
+   SOS CARD
+========================================== */
+
+.sosCard {
+  padding: 24px 20px;
+
+  border-radius: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #ef4444 0%,
+    #dc2626 100%
+  );
+
+  text-align: center;
+
+  box-shadow: 0 14px 30px var(--color-danger-shadow);
+
+  h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 6px 0 18px;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.sosIcon {
+  width: 68px;
+  height: 68px;
+
+  margin: 0 auto 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  color: #ffffff;
+}
+
+.sosButton {
+  width: 100%;
+  height: 52px;
+
+  border: none;
+  border-radius: 15px;
+
+  background: #ffffff;
+  color: #dc2626;
+
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.sosButtonActive {
+  background: #fee2e2;
+
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   SAFETY FEATURES
+========================================== */
+
+.featureGrid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 10px;
+}
+
+.featureCard {
+  min-height: 135px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+
+    border-color: var(--color-primary);
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  span {
+    margin-top: 4px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 9px;
+    line-height: 1.4;
+  }
+}
+
+.featureIcon {
+  width: 44px;
+  height: 44px;
+
+  margin-bottom: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+}
+
+.indigo {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.cyan {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.amber {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.green {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* ==========================================
+   EMERGENCY CONTACTS
+========================================== */
+
+.contactsCard {
+  padding: 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contactsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  p {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 0;
+
+  border: none;
+
+  background: transparent;
+  color: var(--color-primary);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.contactsList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact {
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+
+  background: var(--color-surface);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contactAvatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+
+  font-size: 17px;
+}
+
+.contactInfo {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 9px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.callButton {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.94);
+  }
+}

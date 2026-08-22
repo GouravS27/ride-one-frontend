@@ -1,0 +1,403 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  overflow: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  height: 68px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 20px;
+  gap: 12px;
+
+  h1 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 24px;
+    font-weight: 800;
+  }
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.headerSpacer {
+  width: 36px;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 20px 24px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================
+   BALANCE CARD
+========================================== */
+
+.balanceCard {
+  padding: 22px;
+
+  border-radius: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #4f46e5 0%,
+    #7c3aed 60%,
+    #06b6d4 100%
+  );
+
+  box-shadow: 0 12px 30px var(--color-primary-shadow);
+}
+
+.balanceLabel {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.balanceCard h2 {
+  margin: 6px 0 0;
+
+  color: #ffffff;
+
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.balanceBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-top: 24px;
+
+  gap: 12px;
+}
+
+.balanceBottom p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 10px;
+}
+
+.balanceBottom strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.addMoneyButton {
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(0.97);
+  }
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+  padding: 15px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sectionTitle {
+  margin: 0 0 11px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   QUICK ADD
+========================================== */
+
+.quickAdd {
+  display: flex;
+  gap: 7px;
+}
+
+.amountButton {
+  flex: 1;
+
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+/* ==========================================
+   TRANSACTIONS
+========================================== */
+
+.transactionsSection {
+  margin-bottom: 5px;
+}
+
+.transactionCard {
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.transaction {
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 0 14px;
+}
+
+.transactionBorder {
+  border-top: 1px solid var(--color-border);
+}
+
+.transactionIcon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+}
+
+.creditIcon {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.debitIcon {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.transactionInfo {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 9px;
+  }
+}
+
+.transaction strong {
+  flex-shrink: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.creditAmount {
+  color: var(--color-success) !important;
+}
+
+.debitAmount {
+  color: var(--color-text-primary);
+}
+
+/* ==========================================
+   BOTTOM NAV
+========================================== */
+
+.bottomNav {
+  height: 64px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  button {
+    padding: 10px;
+
+    border: none;
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+  }
+
+  .activeNav {
+    color: var(--color-primary);
+  }
+}

@@ -1,0 +1,457 @@
+.container {
+  position: relative;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: #0a0916;
+  color: #ffffff;
+}
+
+/* ==========================================
+   MAP
+========================================== */
+
+.map {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   TOP CONTROLS
+========================================== */
+
+.topControls {
+  position: absolute;
+
+  top: 16px;
+  left: 16px;
+  right: 16px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 10px;
+}
+
+.controlButton {
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+
+  background: rgba(20, 19, 32, 0.9);
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+}
+
+.profileIcon {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #7c3aed
+  );
+
+  color: #ffffff;
+}
+
+.locationButton {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+
+  background: rgba(20, 19, 32, 0.9);
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+}
+
+.locationDot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #34d399;
+
+  box-shadow: 0 0 8px
+    rgba(52, 211, 153, 0.8);
+}
+
+.notificationButton {
+  position: relative;
+}
+
+.notificationDot {
+  position: absolute;
+
+  top: 9px;
+  right: 9px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ef4444;
+
+  border: 2px solid #141320;
+}
+
+/* ==========================================
+   MAP CONTROLS
+========================================== */
+
+.mapControls {
+  position: absolute;
+
+  right: 16px;
+  bottom: 330px;
+
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.mapControls button {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+
+  background: rgba(20, 19, 32, 0.9);
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 20px
+    rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+}
+
+.mapControls button:last-child {
+  color: #6366f1;
+}
+
+.minus {
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ==========================================
+   BOTTOM SHEET
+========================================== */
+
+.bottomSheet {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 20;
+
+  background: #141320;
+
+  border-top: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  border-radius: 32px 32px 0 0;
+
+  box-shadow: 0 -10px 40px
+    rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   HANDLE
+========================================== */
+
+.handleWrapper {
+  display: flex;
+  justify-content: center;
+
+  padding-top: 12px;
+  margin-bottom: 16px;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #3b3948;
+}
+
+/* ==========================================
+   SHEET CONTENT
+========================================== */
+
+.sheetContent {
+  padding: 0 20px 16px;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.searchBar {
+  width: 100%;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 14px;
+
+  border: 1px solid #2b2939;
+  border-radius: 16px;
+
+  background: #1b1a28;
+
+  color: #6366f1;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.searchBar span {
+  flex: 1;
+
+  color: #8f8da0;
+
+  font-size: 13px;
+}
+
+.searchArrow {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(99, 102, 241, 0.1);
+
+  color: #6366f1;
+}
+
+/* ==========================================
+   QUICK SELECT
+========================================== */
+
+.quickSection {
+  margin-top: 18px;
+}
+
+.sectionTitle {
+  margin: 0 0 10px;
+
+  color: #777487;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.destinations {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.destination {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 7px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.destinationIcon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #1d1c2a;
+
+  font-size: 18px;
+}
+
+.destinationInfo {
+  flex: 1;
+}
+
+.destinationInfo p {
+  margin: 0 0 2px;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.destinationInfo span {
+  color: #777487;
+
+  font-size: 11px;
+}
+
+.destinationTime {
+  color: #777487;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   BOTTOM NAVIGATION
+========================================== */
+
+.bottomNav {
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 0 8px;
+
+  border-top: 1px solid #292737;
+
+  background: #11101c;
+}
+
+.bottomNav button {
+  min-width: 64px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 6px;
+
+  border: none;
+  background: transparent;
+
+  color: #666374;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.bottomNav button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.bottomNav .activeNav {
+  color: #6366f1;
+}
+
+.navIcon {
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+
+  font-size: 21px;
+  line-height: 1;
+}

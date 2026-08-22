@@ -1,0 +1,392 @@
+.container {
+  position: relative;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   MAP
+========================================== */
+
+.map {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topBar {
+  position: absolute;
+
+  top: 64px;
+  left: 16px;
+  right: 16px;
+
+  z-index: 10;
+
+  padding-top: 4px;
+}
+
+.topCard {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 16px;
+
+  border-radius: 16px;
+
+  background: var(--color-overlay-card);
+
+  border: 1px solid var(--color-overlay-border);
+
+  box-shadow: 0 10px 25px var(--color-shadow);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--color-accent);
+
+  animation: pulse 1.5s infinite;
+}
+
+.topInfo {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.topLabel {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--color-text-secondary);
+}
+
+.topDestination {
+  margin: 2px 0 0;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  color: var(--color-text-primary);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navigationButton {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-surface-hover);
+
+  color: var(--color-primary-light);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================
+   BOTTOM SHEET
+========================================== */
+
+.bottomSheet {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 20;
+
+  padding-bottom: 24px;
+
+  border-top: 1px solid var(--color-border);
+
+  border-radius: 32px 32px 0 0;
+
+  background: var(--color-card);
+
+  box-shadow: 0 -10px 30px var(--color-shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.handleContainer {
+  display: flex;
+  justify-content: center;
+
+  padding-top: 12px;
+
+  margin-bottom: 16px;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: var(--color-border);
+}
+
+.content {
+  padding: 0 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* ==========================================
+   RIDER
+========================================== */
+
+.rider {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-tertiary)
+  );
+
+  color: #ffffff;
+
+  font-size: 24px;
+}
+
+.riderInfo {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.riderName {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  color: var(--color-text-primary);
+}
+
+.actions {
+  display: flex;
+
+  gap: 8px;
+}
+
+.actionButton {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-surface-hover);
+
+  color: var(--color-accent);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================
+   RIDE INFORMATION
+========================================== */
+
+.rideInfo {
+  display: flex;
+
+  gap: 12px;
+}
+
+.infoCard {
+  flex: 1;
+
+  padding: 12px;
+
+  text-align: center;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 16px;
+
+  background: var(--color-surface);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.infoValue {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  color: var(--color-text-primary);
+}
+
+.earning {
+  color: var(--color-accent);
+}
+
+.infoLabel {
+  margin: 3px 0 0;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   ARRIVED BUTTON
+========================================== */
+
+.arrivedButton {
+  width: 100%;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-dark)
+  );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow: 0 8px 20px var(--color-accent-shadow);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:hover {
+    opacity: 0.92;
+  }
+}
+
+/* ==========================================
+   PULSE ANIMATION
+========================================== */
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

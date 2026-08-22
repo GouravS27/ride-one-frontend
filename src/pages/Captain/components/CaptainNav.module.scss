@@ -1,0 +1,106 @@
+.container {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 88px;
+
+  box-sizing: border-box;
+
+  background: var(--color-card);
+
+  border-top: 1px solid var(--color-border);
+
+  z-index: 30;
+
+  padding-bottom: 20px;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* ==========================================
+   NAV
+========================================== */
+
+.nav {
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 0 8px;
+}
+
+/* ==========================================
+   NAV ITEM
+========================================== */
+
+.item {
+  min-width: 70px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  padding: 6px 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--color-text-secondary);
+
+  font-family: "Manrope",
+    system-ui,
+    sans-serif;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  span {
+    font-size: 10px;
+    font-weight: 600;
+  }
+}
+
+/* ==========================================
+   ACTIVE ITEM
+========================================== */
+
+.active {
+  color: var(--color-accent);
+}
+
+/* ==========================================
+   ACTIVE DOT
+========================================== */
+
+.activeDot {
+  width: 4px;
+  height: 4px;
+
+  margin-top: 1px;
+
+  border-radius: 50%;
+
+  background: var(--color-accent);
+}

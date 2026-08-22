@@ -1,0 +1,105 @@
+.header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 16px 20px;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   BACK BUTTON
+========================================== */
+
+.backButton {
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.title {
+  margin: 0;
+
+  font-size: 18px;
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  color: var(--color-text-primary);
+}
+
+/* ==========================================
+   SUBTITLE
+========================================== */
+
+.subtitle {
+  margin: 2px 0 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   RIGHT CONTENT
+========================================== */
+
+.right {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}

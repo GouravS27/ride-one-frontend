@@ -1,0 +1,157 @@
+:root {
+  /* ==========================================
+     BRAND
+  ========================================== */
+
+  --color-primary: #4f46e5;
+  --color-primary-light: #6366f1;
+  --color-primary-dark: #4338ca;
+  --color-primary-tint: #e0e7ff;
+
+  --color-accent: #06b6d4;
+  --color-accent-light: #22d3ee;
+
+  --color-tertiary: #8b5cf6;
+
+  /* ==========================================
+     STATUS
+  ========================================== */
+
+  --color-success: #10b981;
+  --color-success-light: #34d399;
+
+  --color-warning: #f59e0b;
+  --color-warning-light: #fbbf24;
+
+  --color-error: #ef4444;
+  --color-error-dark: #dc2626;
+
+  /* ==========================================
+     BACKGROUNDS / SURFACES
+  ========================================== */
+
+  --color-background: #f5f5ff;
+  --color-card: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #e5e7eb;
+
+  /* ==========================================
+     TEXT
+  ========================================== */
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+
+  /* ==========================================
+     BORDERS
+  ========================================== */
+
+  --color-border: #e5e7eb;
+  --color-border-hover: #d1d5db;
+
+  /* ==========================================
+     PRIMARY STATES
+  ========================================== */
+
+  --color-primary-soft: rgba(79, 70, 229, 0.08);
+  --color-primary-border: rgba(79, 70, 229, 0.2);
+  --color-primary-shadow: rgba(79, 70, 229, 0.2);
+
+  /* ==========================================
+     STATUS SOFT BACKGROUNDS
+  ========================================== */
+
+  --color-success-soft: rgba(16, 185, 129, 0.1);
+  --color-warning-soft: rgba(245, 158, 11, 0.1);
+  --color-error-soft: rgba(239, 68, 68, 0.08);
+  --color-accent-soft: rgba(6, 182, 212, 0.1);
+
+  /* ==========================================
+     STATUS BORDERS
+  ========================================== */
+
+  --color-success-border: rgba(16, 185, 129, 0.2);
+  --color-warning-border: rgba(245, 158, 11, 0.2);
+  --color-error-border: rgba(239, 68, 68, 0.2);
+  --color-accent-border: rgba(6, 182, 212, 0.2);
+
+  /* ==========================================
+     SHADOWS
+  ========================================== */
+
+  --color-shadow: rgba(0, 0, 0, 0.15);
+  --color-danger-shadow: rgba(239, 68, 68, 0.18);
+}
+
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+[data-theme="dark"] {
+  /* ==========================================
+     BRAND
+  ========================================== */
+
+  --color-primary-tint: rgba(99, 102, 241, 0.12);
+
+  /* ==========================================
+     BACKGROUNDS / SURFACES
+  ========================================== */
+
+  --color-background: #0a0916;
+  --color-card: #141320;
+  --color-surface: #1b1a28;
+  --color-surface-elevated: #272634;
+  --color-surface-hover: #201f2e;
+
+  /* ==========================================
+     TEXT
+  ========================================== */
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #777487;
+  --color-text-muted: #666374;
+
+  /* ==========================================
+     BORDERS
+  ========================================== */
+
+  --color-border: #292737;
+  --color-border-hover: #3a384b;
+
+  /* ==========================================
+     PRIMARY STATES
+  ========================================== */
+
+  --color-primary-soft: rgba(99, 102, 241, 0.08);
+  --color-primary-border: rgba(99, 102, 241, 0.2);
+  --color-primary-shadow: rgba(79, 70, 229, 0.25);
+
+  /* ==========================================
+     STATUS SOFT BACKGROUNDS
+  ========================================== */
+
+  --color-success-soft: rgba(52, 211, 153, 0.1);
+  --color-warning-soft: rgba(245, 158, 11, 0.1);
+  --color-error-soft: rgba(239, 68, 68, 0.08);
+  --color-accent-soft: rgba(6, 182, 212, 0.1);
+
+  /* ==========================================
+     STATUS BORDERS
+  ========================================== */
+
+  --color-success-border: rgba(52, 211, 153, 0.2);
+  --color-warning-border: rgba(245, 158, 11, 0.2);
+  --color-error-border: rgba(239, 68, 68, 0.2);
+  --color-accent-border: rgba(6, 182, 212, 0.2);
+
+  /* ==========================================
+     SHADOWS
+  ========================================== */
+
+  --color-shadow: rgba(0, 0, 0, 0.25);
+  --color-danger-shadow: rgba(239, 68, 68, 0.18);
+}

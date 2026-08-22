@@ -1,0 +1,381 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #0a0916;
+  color: #ffffff;
+
+  overflow-y: auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 24px 20px 20px;
+
+  flex-shrink: 0;
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #191827;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+.headerContent {
+  flex: 1;
+
+  padding-top: 2px;
+
+  h1 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 6px 0 0;
+
+    color: #8f8da0;
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+
+  padding: 0 20px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+/* ==========================================
+   RIDE LIST
+========================================== */
+
+.rideList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.rideCard {
+  width: 100%;
+
+  min-height: 96px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  border: 2px solid #292737;
+  border-radius: 18px;
+
+  background: #141320;
+
+  color: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.1s ease;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.rideCard.selected {
+  border-color: #6366f1;
+
+  background: rgba(
+    99,
+    102,
+    241,
+    0.06
+  );
+}
+
+/* ==========================================
+   VEHICLE
+========================================== */
+
+.vehicleIcon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: #1d1c2a;
+
+  font-size: 26px;
+}
+
+/* ==========================================
+   RIDE INFO
+========================================== */
+
+.rideInfo {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.rideTitle {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.popularBadge {
+  padding: 3px 7px;
+
+  border-radius: 6px;
+
+  background: rgba(
+    99,
+    102,
+    241,
+    0.12
+  );
+
+  color: #818cf8;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.description {
+  margin: 4px 0 0;
+
+  color: #777487;
+
+  font-size: 10px;
+
+  line-height: 1.35;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rideMeta {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 7px;
+
+  span {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    color: #777487;
+
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   PRICE
+========================================== */
+
+.price {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  strong {
+    color: #ffffff;
+
+    font-size: 17px;
+    line-height: 1;
+
+    font-weight: 800;
+  }
+
+  span {
+    margin-top: 5px;
+
+    color: #666374;
+
+    font-size: 9px;
+  }
+}
+
+.selectedPrice {
+  color: #6366f1 !important;
+}
+
+/* ==========================================
+   SURGE
+========================================== */
+
+.surgeCard {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  border: 1px solid #292737;
+  border-radius: 16px;
+
+  background: #191827;
+}
+
+.surgeIcon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: rgba(
+    245,
+    158,
+    11,
+    0.1
+  );
+
+  color: #f59e0b;
+}
+
+.surgeContent {
+  min-width: 0;
+
+  p {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #777487;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+  }
+}
+
+/* ==========================================
+   CONFIRM BUTTON
+========================================== */
+
+.confirmButton {
+  width: 100%;
+  height: 52px;
+
+  margin-top: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #4f46e5;
+
+  color: #ffffff;
+
+  font-family: "Manrope", system-ui,
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

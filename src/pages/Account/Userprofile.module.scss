@@ -1,0 +1,420 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  overflow: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  height: 68px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  h1 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 24px;
+    font-weight: 800;
+  }
+}
+
+.settingsButton {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 20px 24px;
+
+  overflow-y: auto;
+}
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.profileCard {
+  margin-bottom: 16px;
+
+  padding: 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.avatarWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #7c3aed
+  );
+
+  color: #ffffff;
+
+  font-size: 32px;
+}
+
+.onlineIndicator {
+  position: absolute;
+
+  right: -2px;
+  bottom: -2px;
+
+  width: 17px;
+  height: 17px;
+
+  border: 3px solid var(--color-card);
+  border-radius: 50%;
+
+  background: var(--color-success);
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 3px 0 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.editButton {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:active {
+    background: var(--color-surface-hover);
+    color: var(--color-primary);
+  }
+}
+
+/* ==========================================
+   STATS
+========================================== */
+
+.stats {
+  display: flex;
+  align-items: center;
+
+  margin-top: 16px;
+  padding-top: 15px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.stat {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  strong {
+    color: var(--color-text-primary);
+
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  span {
+    margin-top: 3px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+  }
+}
+
+.statDivider {
+  width: 1px;
+  height: 30px;
+
+  background: var(--color-border);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.ratingStar {
+  color: var(--color-warning);
+}
+
+.walletAmount {
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+.menu {
+  margin-bottom: 14px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.menuItem {
+  width: 100%;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 15px;
+
+  border: none;
+
+  background: transparent;
+  color: var(--color-text-primary);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease;
+
+  &:active {
+    background: var(--color-surface-hover);
+  }
+}
+
+.menuBorder {
+  border-top: 1px solid var(--color-border);
+}
+
+.menuIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.menuLabel {
+  flex: 1;
+
+  color: var(--color-text-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chevron {
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   SIGN OUT
+========================================== */
+
+.signOut {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid var(--color-error-border);
+  border-radius: 14px;
+
+  background: var(--color-error-soft);
+  color: var(--color-error);
+
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ==========================================
+   BOTTOM NAV
+========================================== */
+
+.bottomNav {
+  height: 64px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  button {
+    padding: 10px;
+
+    border: none;
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+  }
+
+  .activeNav {
+    color: var(--color-primary);
+  }
+}

@@ -1,0 +1,295 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  overflow: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  height: 68px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 20px;
+
+  h1 {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 24px;
+    font-weight: 800;
+  }
+}
+
+.backButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.headerSpacer {
+  width: 36px;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 20px 30px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  background: var(--color-card);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sectionTitle {
+  margin: 0;
+  padding: 16px 16px 10px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   SETTING ROW
+========================================== */
+
+.settingRow,
+.accountRow {
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 16px;
+}
+
+.settingIcon {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+}
+
+.settingLabel {
+  flex: 1;
+
+  color: var(--color-text-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rowBorder {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==========================================
+   TOGGLE
+========================================== */
+
+.toggle {
+  position: relative;
+
+  width: 48px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 999px;
+
+  background: var(--color-border);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease;
+}
+
+.toggleActive {
+  background: var(--color-primary);
+}
+
+.toggleKnob {
+  position: absolute;
+
+  top: 4px;
+  left: 4px;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 5px var(--color-shadow);
+
+  transition:
+    left 0.2s ease;
+}
+
+.toggleKnobActive {
+  left: 24px;
+}
+
+/* ==========================================
+   ACCOUNT
+========================================== */
+
+.accountRow {
+  border: none;
+
+  background: transparent;
+
+  color: var(--color-text-primary);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease;
+
+  &:active {
+    background: var(--color-surface-hover);
+  }
+}
+
+.accountValue {
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chevron {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   DANGER ZONE
+========================================== */
+
+.dangerCard {
+  padding-bottom: 16px;
+
+  border-color: var(--color-error-border);
+}
+
+.dangerCard .sectionTitle {
+  padding-bottom: 12px;
+
+  color: var(--color-error);
+}
+
+.deleteButton {
+  width: calc(100% - 32px);
+  height: 44px;
+
+  margin: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid var(--color-error-border);
+  border-radius: 13px;
+
+  background: var(--color-error-soft);
+  color: var(--color-error);
+
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

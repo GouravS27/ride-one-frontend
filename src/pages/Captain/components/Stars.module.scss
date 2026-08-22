@@ -1,0 +1,24 @@
+.stars {
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   ACTIVE STAR
+========================================== */
+
+.active {
+  color: var(--color-warning);
+}
+
+/* ==========================================
+   INACTIVE STAR
+========================================== */
+
+.inactive {
+  color: var(--color-text-muted);
+}
