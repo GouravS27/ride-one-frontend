@@ -28,8 +28,8 @@
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height:40px;
 
   display: flex;
   align-items: center;
@@ -75,9 +75,9 @@
   h1 {
     margin: 0;
 
-    font-size: 30px;
+    font-size: 40px;
     line-height: 1.2;
-    font-weight: 800;
+    font-weight: 700;
 
     color: var(--color-text-primary);
   }
@@ -85,7 +85,7 @@
   p {
     margin: 8px 0 0;
 
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.5;
 
     color: var(--color-text-secondary);
@@ -110,7 +110,7 @@
   gap: 7px;
 
   label {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
 
     color: var(--color-text-primary);
@@ -154,7 +154,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 14px;
+    font-size: 16px;
 
     &::placeholder {
       color: var(--color-text-muted);
@@ -203,7 +203,7 @@
   p {
     margin: 0;
 
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.5;
 
     color: var(--color-text-secondary);
@@ -248,7 +248,7 @@
 
   color: var(--color-primary);
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
@@ -273,7 +273,7 @@
 
   font-family: "Manrope", system-ui, sans-serif;
 
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
 
   cursor: pointer;

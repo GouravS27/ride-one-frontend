@@ -7,7 +7,6 @@ import {
 import styles from "./NavigatePickup.module.scss";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
-import StatusBar from "./components/StatusBar";
 
 const NavigatePickupScreen = ({ theme, navigate }) => {
   return (
@@ -18,7 +17,6 @@ const NavigatePickupScreen = ({ theme, navigate }) => {
         <CityMap theme={theme} variant="captain" />
       </div>
 
-      <StatusBar theme={theme} transparent />
 
       {/* Pickup navigation header */}
       <div className={styles.topBar}>

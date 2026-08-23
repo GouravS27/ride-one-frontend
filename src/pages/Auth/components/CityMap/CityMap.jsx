@@ -1,22 +1,25 @@
+import styles from "./CityMap.module.scss";
+
 const CityMap = ({ theme, variant = "home" }) => {
-  const d = theme === "dark";
+  const isDark = theme === "dark";
 
-  const c = {
-    bg: d ? "#192030" : "#e9e6dc",
-    block: d ? "#1e2a3a" : "#d5d2c8",
-    r1: d ? "#28384e" : "#ffffff",
-    r2: d ? "#1f2e40" : "#f2efe9",
-    park: d ? "#1a3226" : "#c9e0b4",
-    water: d ? "#0c1c32" : "#bbd4eb",
-  };
+  const hasRoute = [
+    "route",
+    "tracking",
+    "captain",
+    "destination",
+  ].includes(variant);
 
-  const hasRoute = ["route", "tracking", "captain", "destination"].includes(
-    variant,
-  );
+  const hasMyLoc = [
+    "home",
+    "route",
+    "pickup",
+  ].includes(variant);
 
-  const hasMyLoc = ["home", "route", "pickup"].includes(variant);
-
-  const hasCaptain = ["captain", "tracking"].includes(variant);
+  const hasCaptain = [
+    "captain",
+    "tracking",
+  ].includes(variant);
 
   const hasPickup = [
     "route",
@@ -26,28 +29,46 @@ const CityMap = ({ theme, variant = "home" }) => {
     "destination",
   ].includes(variant);
 
-  const hasDest = ["route", "tracking", "destination"].includes(variant);
+  const hasDest = [
+    "route",
+    "tracking",
+    "destination",
+  ].includes(variant);
 
   return (
     <svg
       viewBox="0 0 390 420"
       preserveAspectRatio="xMidYMid slice"
-      style={{
-        display: "block",
-        width: "100%",
-        height: "100%",
-      }}
+      className={`${styles.map} ${isDark ? styles.dark : ""}`}
     >
       <defs>
+
         {/* Route gradient */}
-        <linearGradient id="ridexRoute" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#4F46E5" />
-          <stop offset="100%" stopColor="#06B6D4" />
+        <linearGradient
+          id="ridexRoute"
+          x1="0%"
+          y1="100%"
+          x2="100%"
+          y2="0%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#4F46E5"
+          />
+
+          <stop
+            offset="100%"
+            stopColor="#06B6D4"
+          />
         </linearGradient>
 
         {/* Map glow */}
         <filter id="mapGlow">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur" />
+          <feGaussianBlur
+            in="SourceGraphic"
+            stdDeviation="3.5"
+            result="blur"
+          />
 
           <feMerge>
             <feMergeNode in="blur" />
@@ -56,36 +77,60 @@ const CityMap = ({ theme, variant = "home" }) => {
         </filter>
 
         {/* Location pulse */}
-        <radialGradient id="locPulse" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(79,70,229,0.28)" />
-          <stop offset="100%" stopColor="rgba(79,70,229,0)" />
+        <radialGradient
+          id="locPulse"
+          cx="50%"
+          cy="50%"
+          r="50%"
+        >
+          <stop
+            offset="0%"
+            stopColor="rgba(79,70,229,0.28)"
+          />
+
+          <stop
+            offset="100%"
+            stopColor="rgba(79,70,229,0)"
+          />
         </radialGradient>
 
         {/* Bottom fade */}
-        <linearGradient id="mapFade" x1="0%" y1="60%" x2="0%" y2="100%">
+        <linearGradient
+          id="mapFade"
+          x1="0%"
+          y1="60%"
+          x2="0%"
+          y2="100%"
+        >
           <stop
             offset="0%"
-            stopColor={d ? "#0A0916" : "#F6F5FF"}
+            stopColor="var(--map-fade)"
             stopOpacity="0"
           />
 
           <stop
             offset="100%"
-            stopColor={d ? "#0A0916" : "#F6F5FF"}
+            stopColor="var(--map-fade)"
             stopOpacity="0.85"
           />
         </linearGradient>
+
       </defs>
 
-      {/* =====================================================
+      {/* =========================
           MAP BASE
-      ====================================================== */}
-      <rect width="390" height="420" fill={c.bg} />
+      ========================== */}
 
+      <rect
+        width="390"
+        height="420"
+        className={styles.base}
+      />
 
-      {/* =====================================================
+      {/* =========================
           CITY BLOCKS
-      ====================================================== */}
+      ========================== */}
+
       {[
         [0, 0, 72, 120],
         [79, 0, 72, 120],
@@ -119,37 +164,80 @@ const CityMap = ({ theme, variant = "home" }) => {
         [235, 334, 72, 86],
         [314, 334, 76, 86],
       ].map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill={c.block} />
+        <rect
+          key={i}
+          x={x}
+          y={y}
+          width={w}
+          height={h}
+          className={styles.block}
+        />
       ))}
 
-      {/* Major roads - horizontal */}
+      {/* Major horizontal roads */}
+
       {[0, 120, 189, 258, 327].map((y, i) => (
-        <rect key={`mh${i}`} x="0" y={y} width="390" height="8" fill={c.r1} />
+        <rect
+          key={`mh${i}`}
+          x="0"
+          y={y}
+          width="390"
+          height="8"
+          className={styles.majorRoad}
+        />
       ))}
 
-      {/* Major roads - vertical */}
+      {/* Major vertical roads */}
+
       {[0, 72, 151, 228, 307, 390].map((x, i) => (
-        <rect key={`mv${i}`} x={x} y="0" width="8" height="420" fill={c.r1} />
+        <rect
+          key={`mv${i}`}
+          x={x}
+          y="0"
+          width="8"
+          height="420"
+          className={styles.majorRoad}
+        />
       ))}
 
-      {/* Minor roads */}
+      {/* Minor horizontal roads */}
+
       {[60, 90, 160, 229].map((y, i) => (
-        <rect key={`sh${i}`} x="0" y={y} width="390" height="3" fill={c.r2} />
+        <rect
+          key={`sh${i}`}
+          x="0"
+          y={y}
+          width="390"
+          height="3"
+          className={styles.minorRoad}
+        />
       ))}
+
+      {/* Minor vertical roads */}
 
       {[36, 116, 194, 271, 346].map((x, i) => (
-        <rect key={`sv${i}`} x={x} y="0" width="3" height="420" fill={c.r2} />
+        <rect
+          key={`sv${i}`}
+          x={x}
+          y="0"
+          width="3"
+          height="420"
+          className={styles.minorRoad}
+        />
       ))}
 
-      {/* Park areas */}
+      {/* =========================
+          PARKS
+      ========================== */}
+
       <rect
         x="79"
         y="127"
         width="72"
         height="62"
-        fill={c.park}
         rx="3"
         opacity="0.9"
+        className={styles.park}
       />
 
       <rect
@@ -157,13 +245,16 @@ const CityMap = ({ theme, variant = "home" }) => {
         y="196"
         width="72"
         height="62"
-        fill={c.park}
         rx="3"
         opacity="0.9"
+        className={styles.park}
       />
 
-      {/* Trees */}
-      {!d &&
+      {/* =========================
+          TREES
+      ========================== */}
+
+      {!isDark &&
         [
           [105, 148],
           [120, 162],
@@ -179,20 +270,23 @@ const CityMap = ({ theme, variant = "home" }) => {
             cx={x}
             cy={y}
             r="6"
-            fill="#93C47D"
+            className={styles.tree}
             opacity="0.6"
           />
         ))}
 
-      {/* Water bodies */}
+      {/* =========================
+          WATER
+      ========================== */}
+
       <rect
         x="235"
         y="0"
         width="72"
         height="52"
-        fill={c.water}
         rx="4"
         opacity="0.9"
+        className={styles.water}
       />
 
       <rect
@@ -200,85 +294,124 @@ const CityMap = ({ theme, variant = "home" }) => {
         y="265"
         width="72"
         height="62"
-        fill={c.water}
         rx="4"
         opacity="0.9"
+        className={styles.water}
       />
 
-      {/* Route glow */}
-      {hasRoute && d && (
+      {/* =========================
+          ROUTE
+      ========================== */}
+
+      {hasRoute && isDark && (
         <path
           d="M 52 380 C 85 320 140 270 195 215 C 250 160 295 120 342 68"
-          stroke="rgba(99,102,241,0.4)"
-          strokeWidth="16"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          className={styles.routeGlow}
         />
       )}
 
-      {/* Route line */}
       {hasRoute && (
         <path
           d="M 52 380 C 85 320 140 270 195 215 C 250 160 295 120 342 68"
-          stroke="url(#ridexRoute)"
-          strokeWidth="5"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter={d ? "url(#mapGlow)" : undefined}
+          className={styles.route}
+          filter={isDark ? "url(#mapGlow)" : undefined}
         />
       )}
 
-      {/* My location */}
+      {/* =========================
+          MY LOCATION
+      ========================== */}
+
       {hasMyLoc && (
         <>
-          <circle cx="195" cy="216" r="28" fill="url(#locPulse)" />
+          <circle
+            cx="195"
+            cy="216"
+            r="28"
+            className={styles.locationPulse}
+          />
 
-          <circle cx="195" cy="216" r="18" fill="rgba(79,70,229,0.22)" />
+          <circle
+            cx="195"
+            cy="216"
+            r="18"
+            className={styles.locationOuter}
+          />
 
-          <circle cx="195" cy="216" r="10" fill="#4F46E5" />
+          <circle
+            cx="195"
+            cy="216"
+            r="10"
+            className={styles.location}
+          />
 
-          <circle cx="195" cy="216" r="5" fill="white" />
+          <circle
+            cx="195"
+            cy="216"
+            r="5"
+            className={styles.locationCenter}
+          />
         </>
       )}
 
-      {/* Pickup marker */}
+      {/* =========================
+          PICKUP
+      ========================== */}
+
       {hasPickup && (
         <g transform="translate(52,380)">
           <circle
             r="13"
-            fill="#10B981"
-            filter={d ? "url(#mapGlow)" : undefined}
+            className={styles.pickup}
+            filter={isDark ? "url(#mapGlow)" : undefined}
           />
 
-          <circle r="6" fill="white" />
+          <circle
+            r="6"
+            className={styles.markerCenter}
+          />
         </g>
       )}
 
-      {/* Destination marker */}
+      {/* =========================
+          DESTINATION
+      ========================== */}
+
       {hasDest && (
         <g transform="translate(342,68)">
           <circle
             r="13"
-            fill="#F43F5E"
-            filter={d ? "url(#mapGlow)" : undefined}
+            className={styles.destination}
+            filter={isDark ? "url(#mapGlow)" : undefined}
           />
 
-          <circle r="6" fill="white" />
+          <circle
+            r="6"
+            className={styles.markerCenter}
+          />
         </g>
       )}
 
-      {/* Captain vehicle */}
+      {/* =========================
+          CAPTAIN VEHICLE
+      ========================== */}
+
       {hasCaptain && (
         <g transform="translate(168,268)">
           <circle
             r="18"
-            fill="#06B6D4"
-            filter={d ? "url(#mapGlow)" : undefined}
+            className={styles.captain}
+            filter={isDark ? "url(#mapGlow)" : undefined}
           />
 
-          <rect x="-8" y="-5" width="16" height="9" rx="2.5" fill="white" />
+          <rect
+            x="-8"
+            y="-5"
+            width="16"
+            height="9"
+            rx="2.5"
+            className={styles.captainVehicle}
+          />
 
           <rect
             x="-6"
@@ -286,32 +419,41 @@ const CityMap = ({ theme, variant = "home" }) => {
             width="12"
             height="7"
             rx="1.5"
-            fill="white"
-            opacity="0.75"
+            className={styles.captainVehicleSecondary}
           />
         </g>
       )}
 
-      {/* Captain ETA */}
+      {/* =========================
+          CAPTAIN ETA
+      ========================== */}
+
       {variant === "captain" && (
         <g transform="translate(155,240)">
-          <rect x="-30" y="-14" width="60" height="28" rx="14" fill="#4F46E5" />
+          <rect
+            x="-30"
+            y="-14"
+            width="60"
+            height="28"
+            rx="14"
+            className={styles.captainEta}
+          />
 
           <text
             x="0"
             y="5"
             textAnchor="middle"
-            fontSize="11"
-            fill="white"
-            fontWeight="700"
-            fontFamily="Manrope, system-ui"
+            className={styles.captainEtaText}
           >
             4 min
           </text>
         </g>
       )}
 
-      {/* Nearby captains */}
+      {/* =========================
+          NEARBY CAPTAINS
+      ========================== */}
+
       {variant === "home" &&
         [
           [100, 155, -20],
@@ -324,29 +466,28 @@ const CityMap = ({ theme, variant = "home" }) => {
           <g
             key={`captain-${i}`}
             transform={`translate(${x},${y}) rotate(${rot})`}
-            filter={d ? "url(#mapGlow)" : undefined}
+            filter={isDark ? "url(#mapGlow)" : undefined}
           >
-            <circle r="11" fill="#06B6D4" opacity={d ? 0.9 : 0.75} />
+            <circle
+              r="11"
+              className={styles.nearbyCaptain}
+              opacity={isDark ? 0.9 : 0.75}
+            />
 
-            <polygon points="0,-5.5 4.5,3.5 -4.5,3.5" fill="white" />
+            <polygon
+              points="0,-5.5 4.5,3.5 -4.5,3.5"
+              className={styles.nearbyCaptainIcon}
+            />
           </g>
         ))}
 
       {/* Bottom fade */}
-      <rect width="390" height="420" fill="url(#mapFade)" />
-      {/* <text
-        x="195"
-        y="30"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontSize="22"
-        fontWeight="600"
-        fontFamily="Manrope, system-ui, sans-serif"
-        letterSpacing="0.5"
-        padding="10"
-      >
-        Ride One
-      </text> */}
+
+      <rect
+        width="390"
+        height="420"
+        className={styles.bottomFade}
+      />
     </svg>
   );
 };

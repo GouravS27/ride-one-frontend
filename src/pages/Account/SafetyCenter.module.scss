@@ -123,7 +123,7 @@
 
     color: rgba(255, 255, 255, 0.78);
 
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
   }
 }
@@ -226,16 +226,15 @@
 
     color: var(--color-text-primary);
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
 
   span {
-    margin-top: 4px;
 
     color: var(--color-text-secondary);
 
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
   }
 }
@@ -302,7 +301,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
   }
 }
@@ -319,7 +318,7 @@
   background: transparent;
   color: var(--color-primary);
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 
   cursor: pointer;
@@ -376,7 +375,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
   }
 
@@ -387,7 +386,7 @@
 
     color: var(--color-text-secondary);
 
-    font-size: 9px;
+    font-size: 12px;
 
     white-space: nowrap;
     overflow: hidden;

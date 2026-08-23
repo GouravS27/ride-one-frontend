@@ -1,13 +1,12 @@
 .container {
   position: relative;
-
   width: 100%;
   height: 100dvh;
 
   overflow: hidden;
 
-  background: #0a0916;
-  color: #ffffff;
+  background: var(--color-background);
+  color: var(--color-text-primary);
 }
 
 /* ==========================================
@@ -16,7 +15,6 @@
 
 .map {
   position: absolute;
-
   inset: 0;
 
   width: 100%;
@@ -50,8 +48,8 @@
 .controlButton {
   position: relative;
 
-  width: 44px;
-  height: 44px;
+  width: 60px;
+  height: 60px;
 
   display: flex;
   align-items: center;
@@ -59,23 +57,41 @@
 
   padding: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 
-  background: rgba(20, 19, 32, 0.9);
+  background: color-mix(
+    in srgb,
+    var(--color-card) 90%,
+    transparent
+  );
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px var(--color-shadow);
 
   backdrop-filter: blur(10px);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .profileIcon {
-  width: 32px;
-  height: 32px;
+  width: 55px;
+  height: 55px;
 
   display: flex;
   align-items: center;
@@ -85,51 +101,64 @@
 
   background: linear-gradient(
     135deg,
-    #6366f1,
-    #7c3aed
+    var(--color-primary-light),
+    var(--color-tertiary)
   );
 
   color: #ffffff;
 }
 
 .locationButton {
-  height: 42px;
+  height: 60px;
 
   display: flex;
   align-items: center;
+
   gap: 8px;
 
   padding: 0 14px;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 
-  background: rgba(20, 19, 32, 0.9);
+  background: color-mix(
+    in srgb,
+    var(--color-card) 90%,
+    transparent
+  );
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px var(--color-shadow);
 
   backdrop-filter: blur(10px);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+  }
 }
 
 .locationDot {
-  width: 7px;
-  height: 7px;
+  width: 14px;
+  height: 14px;
 
   flex-shrink: 0;
 
   border-radius: 50%;
 
-  background: #34d399;
+  background: var(--color-success);
 
-  box-shadow: 0 0 8px
-    rgba(52, 211, 153, 0.8);
+  box-shadow: 0 0 8px var(--color-success);
 }
 
 .notificationButton {
@@ -147,9 +176,9 @@
 
   border-radius: 50%;
 
-  background: #ef4444;
+  background: var(--color-error);
 
-  border: 2px solid #141320;
+  border: 2px solid var(--color-card);
 }
 
 /* ==========================================
@@ -180,23 +209,40 @@
 
   padding: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
 
-  background: rgba(20, 19, 32, 0.9);
+  background: color-mix(
+    in srgb,
+    var(--color-card) 90%,
+    transparent
+  );
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
-  box-shadow: 0 8px 20px
-    rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 20px var(--color-shadow);
 
   backdrop-filter: blur(10px);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 }
 
 .mapControls button:last-child {
-  color: #6366f1;
+  color: var(--color-primary-light);
 }
 
 .minus {
@@ -218,15 +264,13 @@
 
   z-index: 20;
 
-  background: #141320;
+  background: var(--color-card);
 
-  border-top: 1px solid
-    rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-border);
 
   border-radius: 32px 32px 0 0;
 
-  box-shadow: 0 -10px 40px
-    rgba(0, 0, 0, 0.4);
+  box-shadow: 0 -10px 40px var(--color-shadow);
 }
 
 /* ==========================================
@@ -238,6 +282,7 @@
   justify-content: center;
 
   padding-top: 12px;
+
   margin-bottom: 16px;
 }
 
@@ -247,7 +292,7 @@
 
   border-radius: 999px;
 
-  background: #3b3948;
+  background: var(--color-border-hover);
 }
 
 /* ==========================================
@@ -268,33 +313,43 @@
 
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   padding: 0 14px;
 
-  border: 1px solid #2b2939;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 
-  background: #1b1a28;
+  background: var(--color-surface);
 
-  color: #6366f1;
+  color: var(--color-primary);
 
   text-align: left;
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+  }
 }
 
 .searchBar span {
   flex: 1;
 
-  color: #8f8da0;
+  color: var(--color-text-secondary);
 
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .searchArrow {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
 
   display: flex;
   align-items: center;
@@ -302,9 +357,9 @@
 
   border-radius: 10px;
 
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--color-primary-soft);
 
-  color: #6366f1;
+  color: var(--color-primary);
 }
 
 /* ==========================================
@@ -318,12 +373,13 @@
 .sectionTitle {
   margin: 0 0 10px;
 
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
 
   letter-spacing: 0.12em;
+
   text-transform: uppercase;
 }
 
@@ -345,13 +401,20 @@
   padding: 7px 0;
 
   border: none;
+
   background: transparent;
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
   text-align: left;
 
   cursor: pointer;
+
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .destinationIcon {
@@ -366,7 +429,7 @@
 
   border-radius: 14px;
 
-  background: #1d1c2a;
+  background: var(--color-surface);
 
   font-size: 18px;
 }
@@ -378,22 +441,22 @@
 .destinationInfo p {
   margin: 0 0 2px;
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .destinationInfo span {
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .destinationTime {
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -410,9 +473,9 @@
 
   padding: 0 8px;
 
-  border-top: 1px solid #292737;
+  border-top: 1px solid var(--color-border);
 
-  background: #11101c;
+  background: var(--color-card);
 }
 
 .bottomNav button {
@@ -427,14 +490,21 @@
   padding: 6px;
 
   border: none;
+
   background: transparent;
 
-  color: #666374;
+  color: var(--color-text-muted);
 
   font-size: 10px;
   font-weight: 600;
 
   cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.bottomNav button:hover {
+  color: var(--color-text-primary);
 }
 
 .bottomNav button svg {
@@ -443,7 +513,7 @@
 }
 
 .bottomNav .activeNav {
-  color: #6366f1;
+  color: var(--color-primary);
 }
 
 .navIcon {
@@ -453,5 +523,6 @@
   align-items: center;
 
   font-size: 21px;
+
   line-height: 1;
 }

@@ -7,7 +7,6 @@ import {
 import styles from "./CaptainRideProgress.module.scss";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
-import StatusBar from "./components/StatusBar";
 
 const CaptainRideProgressScreen = ({ theme, navigate }) => {
   return (
@@ -18,7 +17,6 @@ const CaptainRideProgressScreen = ({ theme, navigate }) => {
         <CityMap theme={theme} variant="tracking" />
       </div>
 
-      <StatusBar theme={theme} transparent />
 
       {/* Top ride information */}
       <div className={styles.topBar}>

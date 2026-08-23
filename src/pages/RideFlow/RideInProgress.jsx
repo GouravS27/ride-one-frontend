@@ -8,9 +8,11 @@ import {
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./RideInProgress.module.scss";
+import { useTheme } from "../../context/useTheme";
 
 const RideInProgress = () => {
   const navigate = useNavigate();
+  const {theme} = useTheme();
 
   return (
     <div className={styles.container}>
@@ -19,7 +21,7 @@ const RideInProgress = () => {
       ====================================== */}
       <div className={styles.map}>
         <CityMap
-          theme="dark"
+          theme={theme}
           variant="tracking"
         />
       </div>

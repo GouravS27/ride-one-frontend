@@ -41,8 +41,8 @@
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 
   display: flex;
@@ -114,7 +114,7 @@
 
   color: rgba(255, 255, 255, 0.75);
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -143,7 +143,7 @@
 
   color: rgba(255, 255, 255, 0.65);
 
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .balanceBottom strong {
@@ -174,7 +174,7 @@
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 
   backdrop-filter: blur(8px);
@@ -213,7 +213,7 @@
 
   color: var(--color-text-secondary);
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 
   letter-spacing: 0.12em;
@@ -242,7 +242,7 @@
   background: var(--color-surface);
   color: var(--color-text-primary);
 
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 
   cursor: pointer;
@@ -325,7 +325,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
 
     white-space: nowrap;
@@ -340,7 +340,7 @@
 
     color: var(--color-text-secondary);
 
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -349,7 +349,7 @@
 
   color: var(--color-text-primary);
 
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -389,7 +389,7 @@
     background: transparent;
     color: var(--color-text-secondary);
 
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
 
     cursor: pointer;

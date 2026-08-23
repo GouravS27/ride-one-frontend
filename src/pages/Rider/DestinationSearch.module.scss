@@ -1,14 +1,13 @@
 .container {
   width: 100%;
   height: 100dvh;
-
   box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
 
-  background: #0a0916;
-  color: #ffffff;
+  background: var(--color-background);
+  color: var(--color-text-primary);
 
   overflow-y: auto;
 }
@@ -19,23 +18,19 @@
 
 .searchSection {
   position: relative;
-
   padding: 24px 20px 0;
-
   flex-shrink: 0;
 }
 
 .searchRow {
   display: flex;
   align-items: flex-start;
-
   gap: 10px;
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
-
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 
   display: flex;
@@ -48,10 +43,22 @@
   border: none;
   border-radius: 12px;
 
-  background: #191827;
-  color: #ffffff;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .inputs {
@@ -74,10 +81,14 @@
   display: flex;
   align-items: center;
 
-  border: 1px solid #292737;
+  border: 1px solid var(--color-border);
   border-radius: 13px;
 
-  background: #12111d;
+  background: var(--color-surface);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .inputWrapper input {
@@ -92,25 +103,22 @@
   outline: none;
 
   background: transparent;
+  color: var(--color-text-primary);
 
-  color: #ffffff;
-
-  font-family: "Manrope", system-ui,
-    sans-serif;
-  font-size: 13px;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 16px;
 }
 
 .inputWrapper input::placeholder {
-  color: #777487;
+  color: var(--color-text-secondary);
 }
 
 .destinationInput {
-  border: 2px solid #4f46e5;
+  border: 2px solid var(--color-primary);
 }
 
 .destinationInput:focus-within {
-  box-shadow: 0 0 0 3px
-    rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 /* ==========================================
@@ -131,11 +139,11 @@
 }
 
 .pickupDot {
-  background: #10b981;
+  background: var(--color-success);
 }
 
 .destinationDot {
-  background: #ef4444;
+  background: var(--color-error);
 }
 
 /* ==========================================
@@ -151,7 +159,7 @@
   width: 1.5px;
   height: 22px;
 
-  background: #3a3848;
+  background: var(--color-border);
 
   z-index: 2;
 }
@@ -196,24 +204,30 @@
 
   padding: 0 12px;
 
-  border: 1px solid #292737;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 
-  background: #12111d;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
 
-  color: #ffffff;
+  font-family: "Manrope", system-ui, sans-serif;
 
-  font-family: "Manrope", system-ui,
-    sans-serif;
-
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
-}
 
-.savedPlace:active {
-  background: #1b1a28;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &:active {
+    background: var(--color-surface-hover);
+  }
 }
 
 /* ==========================================
@@ -227,10 +241,10 @@
 .sectionTitle {
   margin: 0 0 10px;
 
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
 
   letter-spacing: 0.12em;
 
@@ -262,21 +276,26 @@
   border-radius: 12px;
 
   background: transparent;
-
-  color: #ffffff;
+  color: var(--color-text-primary);
 
   text-align: left;
 
   cursor: pointer;
-}
 
-.listItem:active {
-  background: #151422;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &:active {
+    background: var(--color-surface);
+  }
 }
 
 .placeIcon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
 
   flex-shrink: 0;
 
@@ -286,7 +305,7 @@
 
   border-radius: 12px;
 
-  background: #191827;
+  background: var(--color-surface);
 
   font-size: 16px;
 }
@@ -302,11 +321,10 @@
 
   overflow: hidden;
 
-  color: #ffffff;
+  color: var(--color-text-primary);
 
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-
   line-height: 1.3;
 
   text-overflow: ellipsis;
@@ -318,13 +336,13 @@
 
   margin-top: 3px;
 
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .trailingIcon {
   flex-shrink: 0;
 
-  color: #666374;
+  color: var(--color-text-muted);
 }

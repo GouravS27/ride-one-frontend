@@ -4,9 +4,11 @@ import { Car, X } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./SearchCaptain.module.scss";
+import { useTheme } from "../../context/useTheme";
 
 const SearchCaptain = () => {
   const navigate = useNavigate();
+  const {theme} = useTheme();
 
   return (
     <div className={styles.container}>
@@ -15,7 +17,7 @@ const SearchCaptain = () => {
       ====================================== */}
       <div className={styles.map}>
         <CityMap
-          theme="dark"
+          theme={theme}
           variant="pickup"
         />
       </div>

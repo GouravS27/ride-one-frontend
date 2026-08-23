@@ -1,14 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./Auth.module.scss";
 import CityMap from "./components/CityMap/CityMap";
+import { useTheme } from "../../context/useTheme";
 
 const Auth = () => {
   const navigate = useNavigate();
+  const {theme} = useTheme();
 
   return (
     <div className={styles.container}>
       <div className={styles.imageContainer}>
-        <CityMap theme="dark" variant="home" />
+        <CityMap theme={theme} variant="home" />
       </div>
 
       <div className={styles.formContainer}>

@@ -1,0 +1,165 @@
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  // Default / Light mode
+  --map-bg: #e9e6dc;
+  --map-block: #d5d2c8;
+
+  --map-road-major: #ffffff;
+  --map-road-minor: #f2efe9;
+
+  --map-park: #c9e0b4;
+  --map-water: #bbd4eb;
+
+  --map-route-start: #4f46e5;
+  --map-route-end: #06b6d4;
+
+  --map-location: #4f46e5;
+  --map-pickup: #10b981;
+  --map-destination: #f43f5e;
+  --map-captain: #06b6d4;
+
+  --map-fade: #f6f5ff;
+  --map-tree: #93c47d;
+}
+
+.dark {
+  --map-bg: #192030;
+  --map-block: #1e2a3a;
+
+  --map-road-major: #28384e;
+  --map-road-minor: #1f2e40;
+
+  --map-park: #1a3226;
+  --map-water: #0c1c32;
+
+  --map-fade: #0a0916;
+  --map-tree: #5d8f6b;
+}
+
+/* Map base */
+
+.base {
+  fill: var(--map-bg);
+}
+
+.block {
+  fill: var(--map-block);
+}
+
+.majorRoad {
+  fill: var(--map-road-major);
+}
+
+.minorRoad {
+  fill: var(--map-road-minor);
+}
+
+.park {
+  fill: var(--map-park);
+}
+
+.water {
+  fill: var(--map-water);
+}
+
+.tree {
+  fill: var(--map-tree);
+}
+
+/* Route */
+
+.route {
+  fill: none;
+  stroke: url("#ridexRoute");
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.routeGlow {
+  fill: none;
+  stroke: rgba(99, 102, 241, 0.4);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Location */
+
+.locationPulse {
+  fill: url("#locPulse");
+}
+
+.locationOuter {
+  fill: rgba(79, 70, 229, 0.22);
+}
+
+.location {
+  fill: var(--map-location);
+}
+
+.locationCenter {
+  fill: #ffffff;
+}
+
+/* Pickup */
+
+.pickup {
+  fill: var(--map-pickup);
+}
+
+.destination {
+  fill: var(--map-destination);
+}
+
+.markerCenter {
+  fill: #ffffff;
+}
+
+/* Captain */
+
+.captain {
+  fill: var(--map-captain);
+}
+
+.captainVehicle {
+  fill: #ffffff;
+}
+
+.captainVehicleSecondary {
+  fill: #ffffff;
+  opacity: 0.75;
+}
+
+/* Captain ETA */
+
+.captainEta {
+  fill: #4f46e5;
+}
+
+.captainEtaText {
+  fill: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+/* Nearby captains */
+
+.nearbyCaptain {
+  fill: var(--map-captain);
+}
+
+.nearbyCaptainIcon {
+  fill: #ffffff;
+}
+
+/* Bottom fade */
+
+.bottomFade {
+  fill: url("#mapFade");
+}

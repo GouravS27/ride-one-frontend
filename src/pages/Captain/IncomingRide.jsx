@@ -3,7 +3,6 @@ import { Check, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
-import StatusBar from "./components/StatusBar";
 
 import styles from "./IncomingRide.module.scss";
 
@@ -26,11 +25,6 @@ const IncomingRide = ({ theme = "dark", navigate }) => {
 
   return (
     <div className={styles.container}>
-      {/* =========================================
-          STATUS BAR
-      ========================================== */}
-
-      <StatusBar theme={theme} />
 
       {/* =========================================
           HEADER

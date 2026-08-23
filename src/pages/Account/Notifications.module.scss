@@ -43,8 +43,8 @@
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 
   display: flex;
@@ -82,7 +82,7 @@
   color: var(--color-primary);
 
   font-family: "Manrope", system-ui, sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 
   white-space: nowrap;
@@ -186,7 +186,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.3;
     font-weight: 700;
   }
@@ -209,7 +209,7 @@
 
   color: var(--color-text-secondary);
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -220,7 +220,7 @@
 
   color: var(--color-text-muted);
 
-  font-size: 9px;
+  font-size:11px;
   font-weight: 600;
 }
 

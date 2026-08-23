@@ -8,10 +8,9 @@ import {
 import CityMap from "../Auth/components/CityMap/CityMap";
 
 import styles from "./CaptainDashboard.module.scss";
-import StatusBar from "./components/StatusBar";
 import CaptainNav from "./components/CaptainNav";
 
-const CaptainDashboard = ({ theme = "dark", navigate }) => {
+const CaptainDashboard = ({ theme , navigate }) => {
   const [online, setOnline] = useState(true);
 
   const stats = [
@@ -62,11 +61,6 @@ const CaptainDashboard = ({ theme = "dark", navigate }) => {
           variant="home"
         />
       </div>
-
-      <StatusBar
-        theme={theme}
-        transparent
-      />
 
       {/* =====================================
           ONLINE STATUS

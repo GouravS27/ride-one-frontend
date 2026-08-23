@@ -10,9 +10,11 @@ import {
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./CaptainAssigned.module.scss";
+import { useTheme } from "../../context/useTheme";
 
 const CaptainAssigned = () => {
   const navigate = useNavigate();
+  const {theme} = useTheme();
 
   return (
     <div className={styles.container}>
@@ -21,7 +23,7 @@ const CaptainAssigned = () => {
       ====================================== */}
       <div className={styles.map}>
         <CityMap
-          theme="dark"
+          theme={theme}
           variant="captain"
         />
       </div>

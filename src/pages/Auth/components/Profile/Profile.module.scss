@@ -34,8 +34,8 @@
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 
   display: flex;
   align-items: center;
@@ -64,12 +64,14 @@
 .skipButton {
   padding: 6px 4px;
 
-  border: none;
+  border: 3px solid var(--color-border);
+  border-radius: 12px;
+  padding: 6px 12px;
 
   background: transparent;
   color: var(--color-text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: pointer;
@@ -104,9 +106,9 @@
   h1 {
     margin: 0;
 
-    font-size: 30px;
+    font-size: 40px;
     line-height: 1.2;
-    font-weight: 800;
+    font-weight: 700;
 
     color: var(--color-text-primary);
   }
@@ -114,7 +116,7 @@
   p {
     margin: 8px 0 0;
 
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.5;
 
     color: var(--color-text-secondary);
@@ -135,7 +137,7 @@
   p {
     margin: 10px 0 0;
 
-    font-size: 12px;
+    font-size: 14px;
 
     color: var(--color-text-secondary);
   }
@@ -216,7 +218,7 @@
   gap: 7px;
 
   label {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
 
     color: var(--color-text-primary);
@@ -260,7 +262,7 @@
 
     color: var(--color-text-primary);
 
-    font-size: 14px;
+    font-size: 16px;
 
     &::placeholder {
       color: var(--color-text-muted);
@@ -292,7 +294,7 @@
 
   font-family: "Manrope", system-ui, sans-serif;
 
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 
   cursor: pointer;

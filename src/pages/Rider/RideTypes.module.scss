@@ -7,8 +7,8 @@
   display: flex;
   flex-direction: column;
 
-  background: #0a0916;
-  color: #ffffff;
+  background: var(--color-background);
+  color: var(--color-text-primary);
 
   overflow-y: auto;
 }
@@ -29,8 +29,8 @@
 }
 
 .backButton {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 
   flex-shrink: 0;
 
@@ -43,11 +43,22 @@
   border: none;
   border-radius: 12px;
 
-  background: #191827;
-
-  color: #ffffff;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .headerContent {
@@ -58,7 +69,7 @@
   h1 {
     margin: 0;
 
-    color: #ffffff;
+    color: var(--color-text-primary);
 
     font-size: 24px;
     line-height: 1.25;
@@ -68,9 +79,9 @@
   p {
     margin: 6px 0 0;
 
-    color: #8f8da0;
+    color: var(--color-text-secondary);
 
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
   }
 }
@@ -103,7 +114,6 @@
 
 .rideCard {
   width: 100%;
-
   min-height: 96px;
 
   box-sizing: border-box;
@@ -115,12 +125,11 @@
 
   padding: 14px;
 
-  border: 2px solid #292737;
+  border: 2px solid var(--color-border);
   border-radius: 18px;
 
-  background: #141320;
-
-  color: #ffffff;
+  background: var(--color-card);
+  color: var(--color-text-primary);
 
   text-align: left;
 
@@ -131,20 +140,19 @@
     background 0.2s ease,
     transform 0.1s ease;
 
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
   &:active {
     transform: scale(0.99);
   }
 }
 
 .rideCard.selected {
-  border-color: #6366f1;
+  border-color: var(--color-primary);
 
-  background: rgba(
-    99,
-    102,
-    241,
-    0.06
-  );
+  background: var(--color-primary-soft);
 }
 
 /* ==========================================
@@ -163,7 +171,7 @@
 
   border-radius: 15px;
 
-  background: #1d1c2a;
+  background: var(--color-surface);
 
   font-size: 26px;
 }
@@ -174,7 +182,6 @@
 
 .rideInfo {
   flex: 1;
-
   min-width: 0;
 }
 
@@ -187,9 +194,9 @@
   p {
     margin: 0;
 
-    color: #ffffff;
+    color: var(--color-text-primary);
 
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
   }
 }
@@ -199,26 +206,20 @@
 
   border-radius: 6px;
 
-  background: rgba(
-    99,
-    102,
-    241,
-    0.12
-  );
+  background: var(--color-primary-soft);
 
-  color: #818cf8;
+  color: var(--color-primary-light);
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
 }
 
 .description {
   margin: 4px 0 0;
 
-  color: #777487;
+  color: var(--color-text-secondary);
 
-  font-size: 10px;
-
+  font-size: 13px;
   line-height: 1.35;
 
   white-space: nowrap;
@@ -228,7 +229,6 @@
 
 .rideMeta {
   display: flex;
-
   align-items: center;
 
   gap: 12px;
@@ -241,9 +241,9 @@
 
     gap: 4px;
 
-    color: #777487;
+    color: var(--color-text-secondary);
 
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
@@ -256,29 +256,27 @@
 
   display: flex;
   flex-direction: column;
-
   align-items: flex-end;
 
   strong {
-    color: #ffffff;
+    color: var(--color-text-primary);
 
     font-size: 17px;
     line-height: 1;
-
     font-weight: 800;
   }
 
   span {
     margin-top: 5px;
 
-    color: #666374;
+    color: var(--color-text-muted);
 
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
 .selectedPrice {
-  color: #6366f1 !important;
+  color: var(--color-primary) !important;
 }
 
 /* ==========================================
@@ -293,10 +291,10 @@
 
   padding: 14px;
 
-  border: 1px solid #292737;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 
-  background: #191827;
+  background: var(--color-surface);
 }
 
 .surgeIcon {
@@ -311,14 +309,9 @@
 
   border-radius: 12px;
 
-  background: rgba(
-    245,
-    158,
-    11,
-    0.1
-  );
+  background: var(--color-warning-soft);
 
-  color: #f59e0b;
+  color: var(--color-warning);
 }
 
 .surgeContent {
@@ -327,9 +320,9 @@
   p {
     margin: 0;
 
-    color: #ffffff;
+    color: var(--color-text-primary);
 
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
   }
 
@@ -338,10 +331,9 @@
 
     margin-top: 3px;
 
-    color: #777487;
+    color: var(--color-text-secondary);
 
-    font-size: 10px;
-
+    font-size: 12px;
     line-height: 1.4;
   }
 }
@@ -363,17 +355,26 @@
   border: none;
   border-radius: 14px;
 
-  background: #4f46e5;
+  background: var(--color-primary);
 
   color: #ffffff;
 
-  font-family: "Manrope", system-ui,
-    sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
 
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 
   cursor: pointer;
+
+  box-shadow: 0 8px 20px var(--color-primary-shadow);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: var(--color-primary-light);
+  }
 
   &:active {
     transform: scale(0.98);

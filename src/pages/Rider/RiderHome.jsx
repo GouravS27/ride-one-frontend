@@ -11,9 +11,11 @@ import {
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./RiderHome.module.scss";
+import { useTheme } from "../../context/useTheme";
 
 const RiderHome = () => {
   const navigate = useNavigate();
+  const {theme} = useTheme();
 
   const quickDests = [
     {
@@ -43,7 +45,7 @@ const RiderHome = () => {
       ====================================== */}
       <div className={styles.map}>
         <CityMap
-          theme="dark"
+          theme={theme}
           variant="home"
         />
       </div>
