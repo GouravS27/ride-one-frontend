@@ -1,88 +1,120 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, Clock, MapPin } from "lucide-react";
+import { useDispatch } from "react-redux";
+import { ChevronLeft, MapPin } from "lucide-react";
+
+import axiosApi from "../../api/api";
+import { setTrip  } from "../../redux/slices/rideSlice";
 
 import styles from "./DestinationSearch.module.scss";
 
+const savedPlaces = [
+  { icon: "🏠", label: "Home" },
+  { icon: "💼", label: "Work" },
+  { icon: "⭐", label: "Saved" },
+];
+
+
 const DestinationSearch = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  // Pickup location
   const [pickupLocation, setPickupLocation] = useState("");
-
-  // Destination
   const [destination, setDestination] = useState("");
 
-  const [loading, setLoading] = useState(false);
+  const [activeField, setActiveField] = useState("pickup");
+  const [query, setQuery] = useState(""); // text being searched
+  const [suggestions, setSuggestions] = useState([]); // empty at start
+  const [status, setStatus] = useState("idle"); // idle | loading | done | error
+  const [submitting, setSubmitting] = useState(false);
 
-  const recent = [
-    {
-      icon: "🏛️",
-      place: "India Gate, New Delhi",
-      dist: "3.4 km",
-    },
-    {
-      icon: "🛍️",
-      place: "Saket District Centre",
-      dist: "6.2 km",
-    },
-    {
-      icon: "✈️",
-      place: "IGI Airport, Terminal 3",
-      dist: "22.1 km",
-    },
-  ];
+  const resetSearch = () => {
+    setQuery("");
+    setSuggestions([]);
+    setStatus("idle");
+  };
 
-  const suggestions = [
-    {
-      icon: "🏢",
-      place: "Cyber Hub, Gurugram",
-      dist: "14.5 km",
-    },
-    {
-      icon: "🏥",
-      place: "AIIMS Hospital",
-      dist: "5.8 km",
-    },
-    {
-      icon: "🎓",
-      place: "IIT Delhi Campus",
-      dist: "8.1 km",
-    },
-    {
-      icon: "🏪",
-      place: "Select Citywalk Mall",
-      dist: "6.7 km",
-    },
-  ];
+  const handleFocus = (field) => {
+    setActiveField(field);
+    resetSearch();
+  };
 
-  const savedPlaces = [
-    {
-      icon: "🏠",
-      label: "Home",
-    },
-    {
-      icon: "💼",
-      label: "Work",
-    },
-    {
-      icon: "⭐",
-      label: "Saved",
-    },
-  ];
+  const handleType = (setValue, value) => {
+    setValue(value);
+    setQuery(value);
+    setSuggestions([]);
+    setStatus(value.trim().length >= 3 ? "loading" : "idle");
+  };
 
-  // const handleDestination = () => {
-  //   navigate("/route-preview");
-  // };
+  useEffect(() => {
+    const input = query.trim();
+    if (input.length < 3) return;
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      try {
+        const response = await axiosApi.post(
+          "/map/map/get-suggestions",
+          { input },
+          { signal: controller.signal },
+        );
+
+        setSuggestions([...new Set(response.data.suggestions)]);
+        setStatus("done");
+      } catch (error) {
+        if (controller.signal.aborted) return; // user typed again
+
+        console.error("Suggestions failed:", error);
+        setStatus("error");
+      }
+    }, 400);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  const handleSelect = (place) => {
+    if (activeField === "pickup") setPickupLocation(place);
+    else setDestination(place);
+    resetSearch();
+  };
+
+  const handleSearch = async () => {
+  try {
+    setSubmitting(true);
+
+    const { data } = await axiosApi.post("/map/map/get-distance-time", {
+      origin: pickupLocation.trim(),
+      destination: destination.trim(),
+    });
+
+    dispatch(setTrip(data));
+    navigate("/route-preview");
+  } catch (error) {
+    console.error("Distance and time failed:", error);
+    alert("Could not find the route");
+  } finally {
+    setSubmitting(false);
+  }
+};
+
+  const getMessage = () => {
+    if (status === "loading") return "Searching...";
+    if (status === "error") return "Could not load suggestions";
+    if (status === "done" && suggestions.length === 0) return "No places found";
+    if (suggestions.length === 0) return "Search for Suggestions";
+    return null;
+  };
+
+  const message = getMessage();
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          SEARCH HEADER
-      ====================================== */}
       <div className={styles.searchSection}>
         <div className={styles.searchRow}>
-          {/* Back */}
           <button
             type="button"
             className={styles.backButton}
@@ -93,104 +125,65 @@ const DestinationSearch = () => {
           </button>
 
           <div className={styles.inputs}>
-            {/* Pickup */}
             <div className={styles.inputWrapper}>
               <span className={`${styles.locationDot} ${styles.pickupDot}`} />
-
               <input
                 type="text"
                 placeholder="Pickup location"
                 value={pickupLocation}
-                onChange={(e) => setPickupLocation(e.target.value)}
+                onFocus={() => handleFocus("pickup")}
+                onChange={(e) => handleType(setPickupLocation, e.target.value)}
+                autoFocus
               />
             </div>
 
-            {/* Destination */}
             <div
               className={`${styles.inputWrapper} ${styles.destinationInput}`}
             >
               <span
                 className={`${styles.locationDot} ${styles.destinationDot}`}
               />
-
               <input
                 type="text"
                 placeholder="Where to?"
                 value={destination}
-                onChange={(e) => setDestination(e.target.value)}
-                autoFocus
+                onFocus={() => handleFocus("destination")}
+                onChange={(e) => handleType(setDestination, e.target.value)}
               />
             </div>
           </div>
         </div>
 
-        {/* Connector */}
         <div className={styles.connector} />
       </div>
 
-      {/* =====================================
-          CONTENT
-      ====================================== */}
       <div className={styles.content}>
-        {/* Saved Places */}
         <div className={styles.savedPlaces}>
           {savedPlaces.map(({ icon, label }) => (
-            <button
-              type="button"
-              key={label}
-              className={styles.savedPlace}
-              // onClick={handleDestination}
-            >
+            <button type="button" key={label} className={styles.savedPlace}>
               <span>{icon}</span>
               <span>{label}</span>
             </button>
           ))}
         </div>
 
-        {/* Recent */}
-        <section className={styles.section}>
-          <p className={styles.sectionTitle}>Recent</p>
-
-          <div className={styles.list}>
-            {recent.map(({ icon, place, dist }) => (
-              <button
-                type="button"
-                key={place}
-                className={styles.listItem}
-                // onClick={handleDestination}
-              >
-                <div className={styles.placeIcon}>{icon}</div>
-
-                <div className={styles.placeInfo}>
-                  <p>{place}</p>
-                  <span>{dist}</span>
-                </div>
-
-                <Clock size={15} className={styles.trailingIcon} />
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Suggestions */}
         <section className={styles.section}>
           <p className={styles.sectionTitle}>Suggestions</p>
 
+          {message && <p>{message}</p>}
+
           <div className={styles.list}>
-            {suggestions.map(({ icon, place, dist }) => (
+            {suggestions.map((place) => (
               <button
                 type="button"
                 key={place}
                 className={styles.listItem}
-                // onClick={handleDestination}
+                onClick={() => handleSelect(place)}
               >
-                <div className={styles.placeIcon}>{icon}</div>
-
+                <div className={styles.placeIcon}>📍</div>
                 <div className={styles.placeInfo}>
                   <p>{place}</p>
-                  <span>{dist}</span>
                 </div>
-
                 <MapPin size={15} className={styles.trailingIcon} />
               </button>
             ))}
@@ -198,9 +191,16 @@ const DestinationSearch = () => {
         </section>
       </div>
 
-      <div className={styles.footerButton}> 
-        <button type="submit" className={styles.loginButton} disabled={loading} onClick={() => navigate("/route-preview")}>
-          {loading ? "Searching..." : "Search for Rides"}
+      <div className={styles.footerButton}>
+        <button
+          type="button"
+          className={styles.loginButton}
+          disabled={
+            submitting || !pickupLocation.trim() || !destination.trim()
+          }
+          onClick={handleSearch}
+        >
+          {submitting ? "Searching..." : "Search for Rides"}
         </button>
       </div>
     </div>

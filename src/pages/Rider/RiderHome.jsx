@@ -195,7 +195,7 @@ const RiderHome = () => {
         </div>
 
         {/* Bottom Navigation */}
-        <div className={styles.bottomNav}>
+        {/* <div className={styles.bottomNav}>
           <button
             type="button"
             className={styles.activeNav}
@@ -236,8 +236,8 @@ const RiderHome = () => {
           >
             <User size={20} />
             <span>Profile</span>
-          </button>
-        </div>
+          </button> 
+        </div>*/}
       </div>
     </div>
   );
