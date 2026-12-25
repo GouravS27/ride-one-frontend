@@ -3,16 +3,50 @@ import { useNavigate } from "react-router-dom";
 import { ChevronLeft, User, Lock, Eye, EyeOff } from "lucide-react";
 
 import styles from "./Login.module.scss";
+import { useDispatch } from "react-redux";
+import { setCredentials } from "../../../../redux/slices/authSlice";
+import axiosApi from "../../../../api/api";
 
 const Login = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("test@test.com");
+  const [password, setPassword] = useState("Test@123");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
-    navigate("/rider-home");
+  // * Handle login function
+  const handleLogin = async () => {
+    if (!email.trim() || !password) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await axiosApi.post("/user/auth/login", {
+        email: email.trim(),
+        password,
+      });
+
+      const { accessToken, user } = response.data;
+
+      dispatch(
+        setCredentials({
+          account: response.data.account,
+          accessToken,
+          user,
+          role: "user",
+        }),
+      );
+
+      navigate("/rider-home");
+    } catch (error) {
+      console.error("Login failed:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,8 +123,9 @@ const Login = () => {
           type="button"
           className={styles.primaryButton}
           onClick={handleLogin}
+          disabled={loading}
         >
-          Sign In
+          {loading ? "Signing in..." : "Sign In"}
         </button>
       </div>
 

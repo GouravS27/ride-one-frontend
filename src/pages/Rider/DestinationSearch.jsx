@@ -1,17 +1,19 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  ChevronLeft,
-  Clock,
-  MapPin,
-} from "lucide-react";
+import { ChevronLeft, Clock, MapPin } from "lucide-react";
 
 import styles from "./DestinationSearch.module.scss";
 
 const DestinationSearch = () => {
   const navigate = useNavigate();
 
-  const [query, setQuery] = useState("");
+  // Pickup location
+  const [pickupLocation, setPickupLocation] = useState("");
+
+  // Destination
+  const [destination, setDestination] = useState("");
+
+  const [loading, setLoading] = useState(false);
 
   const recent = [
     {
@@ -69,9 +71,9 @@ const DestinationSearch = () => {
     },
   ];
 
-  const handleDestination = () => {
-    navigate("/route-preview");
-  };
+  // const handleDestination = () => {
+  //   navigate("/route-preview");
+  // };
 
   return (
     <div className={styles.container}>
@@ -84,9 +86,7 @@ const DestinationSearch = () => {
           <button
             type="button"
             className={styles.backButton}
-            onClick={() =>
-              navigate("/rider-home")
-            }
+            onClick={() => navigate("/rider-home")}
             aria-label="Go back"
           >
             <ChevronLeft size={20} />
@@ -95,14 +95,13 @@ const DestinationSearch = () => {
           <div className={styles.inputs}>
             {/* Pickup */}
             <div className={styles.inputWrapper}>
-              <span
-                className={`${styles.locationDot} ${styles.pickupDot}`}
-              />
+              <span className={`${styles.locationDot} ${styles.pickupDot}`} />
 
               <input
                 type="text"
-                placeholder="Connaught Place, New Delhi"
-                readOnly
+                placeholder="Pickup location"
+                value={pickupLocation}
+                onChange={(e) => setPickupLocation(e.target.value)}
               />
             </div>
 
@@ -117,10 +116,8 @@ const DestinationSearch = () => {
               <input
                 type="text"
                 placeholder="Where to?"
-                value={query}
-                onChange={(e) =>
-                  setQuery(e.target.value)
-                }
+                value={destination}
+                onChange={(e) => setDestination(e.target.value)}
                 autoFocus
               />
             </div>
@@ -137,88 +134,74 @@ const DestinationSearch = () => {
       <div className={styles.content}>
         {/* Saved Places */}
         <div className={styles.savedPlaces}>
-          {savedPlaces.map(
-            ({ icon, label }) => (
-              <button
-                type="button"
-                key={label}
-                className={styles.savedPlace}
-                onClick={handleDestination}
-              >
-                <span>{icon}</span>
-                <span>{label}</span>
-              </button>
-            )
-          )}
+          {savedPlaces.map(({ icon, label }) => (
+            <button
+              type="button"
+              key={label}
+              className={styles.savedPlace}
+              // onClick={handleDestination}
+            >
+              <span>{icon}</span>
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Recent */}
         <section className={styles.section}>
-          <p className={styles.sectionTitle}>
-            Recent
-          </p>
+          <p className={styles.sectionTitle}>Recent</p>
 
           <div className={styles.list}>
-            {recent.map(
-              ({ icon, place, dist }) => (
-                <button
-                  type="button"
-                  key={place}
-                  className={styles.listItem}
-                  onClick={handleDestination}
-                >
-                  <div className={styles.placeIcon}>
-                    {icon}
-                  </div>
+            {recent.map(({ icon, place, dist }) => (
+              <button
+                type="button"
+                key={place}
+                className={styles.listItem}
+                // onClick={handleDestination}
+              >
+                <div className={styles.placeIcon}>{icon}</div>
 
-                  <div className={styles.placeInfo}>
-                    <p>{place}</p>
-                    <span>{dist}</span>
-                  </div>
+                <div className={styles.placeInfo}>
+                  <p>{place}</p>
+                  <span>{dist}</span>
+                </div>
 
-                  <Clock
-                    size={15}
-                    className={styles.trailingIcon}
-                  />
-                </button>
-              )
-            )}
+                <Clock size={15} className={styles.trailingIcon} />
+              </button>
+            ))}
           </div>
         </section>
 
         {/* Suggestions */}
         <section className={styles.section}>
-          <p className={styles.sectionTitle}>
-            Suggestions
-          </p>
+          <p className={styles.sectionTitle}>Suggestions</p>
 
           <div className={styles.list}>
-            {suggestions.map(
-              ({ icon, place, dist }) => (
-                <button
-                  type="button"
-                  key={place}
-                  className={styles.listItem}
-                  onClick={handleDestination}
-                >
-                  <div className={styles.placeIcon}>
-                    {icon}
-                  </div>
+            {suggestions.map(({ icon, place, dist }) => (
+              <button
+                type="button"
+                key={place}
+                className={styles.listItem}
+                // onClick={handleDestination}
+              >
+                <div className={styles.placeIcon}>{icon}</div>
 
-                  <div className={styles.placeInfo}>
-                    <p>{place}</p>
-                    <span>{dist}</span>
-                  </div>
+                <div className={styles.placeInfo}>
+                  <p>{place}</p>
+                  <span>{dist}</span>
+                </div>
 
-                  <MapPin
-                    size={15}
-                    className={styles.trailingIcon}
-                  />
-                </button>
-              )
-            )}
+                <MapPin size={15} className={styles.trailingIcon} />
+              </button>
+            ))}
           </div>
         </section>
+      </div>
+
+      <div className={styles.footerButton}> 
+        <button type="submit" className={styles.loginButton} disabled={loading} onClick={() => navigate("/route-preview")}>
+          {loading ? "Searching..." : "Search for Rides"}
+        </button>
       </div>
     </div>
   );

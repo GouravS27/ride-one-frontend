@@ -1,21 +1,102 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+
 import {
   Car,
-  Phone,
+  Mail,
   Lock,
   ChevronLeft,
 } from "lucide-react";
 
 import styles from "./CaptainLogin.module.scss";
+import axiosApi from "../../api/api";
+import { setCredentials } from "../../redux/slices/authSlice";
 
 const CaptainLogin = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    setError("");
+
+    // Validate required fields
+    if (!email.trim() || !password) {
+      setError("Please enter your email and password");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await axiosApi.post(
+        "/captain/auth/login",
+        {
+          email: email.trim().toLowerCase(),
+          password,
+        },
+      );
+
+      console.log(
+        "Captain login response:",
+        response.data,
+      );
+
+      const {
+        accessToken,
+        captain,
+      } = response.data;
+
+      // Store captain as account in shared auth Redux state
+      dispatch(
+        setCredentials({
+          account: captain,
+          accessToken,
+          role: "captain",
+        }),
+      );
+
+      // Login successful
+      navigate("/captain-dashboard");
+    } catch (error) {
+      console.error(
+        "Captain login failed:",
+        error,
+      );
+
+      if (error.response) {
+        const responseData = error.response.data;
+
+        setError(
+          typeof responseData === "string"
+            ? responseData
+            : responseData?.message ||
+                "Login failed",
+        );
+      } else if (error.request) {
+        setError("Unable to connect to server");
+      } else {
+        setError(
+          "Something went wrong. Please try again.",
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          HEADER
-      ====================================== */}
+      {/* HEADER */}
+
       <header className={styles.header}>
         <button
           type="button"
@@ -26,11 +107,11 @@ const CaptainLogin = () => {
         </button>
       </header>
 
-      {/* =====================================
-          LOGIN CONTENT
-      ====================================== */}
+      {/* LOGIN CONTENT */}
+
       <main className={styles.content}>
         {/* Captain Badge */}
+
         <div className={styles.badge}>
           <Car size={36} />
         </div>
@@ -41,34 +122,37 @@ const CaptainLogin = () => {
           Drive. Earn. Thrive.
         </p>
 
-        {/* =====================================
-            FORM
-        ====================================== */}
+        {/* FORM */}
+
         <form
           className={styles.form}
-          onSubmit={(e) => {
-            e.preventDefault();
-            navigate("/captain-dashboard");
-          }}
+          onSubmit={handleLogin}
         >
-          {/* Phone */}
+          {/* Email */}
+
           <div className={styles.inputGroup}>
-            <label htmlFor="phone">
-              Phone Number
+            <label htmlFor="email">
+              Email
             </label>
 
             <div className={styles.inputWrapper}>
-              <Phone size={16} />
+              <Mail size={16} />
 
               <input
-                id="phone"
-                type="tel"
-                placeholder="+91 98765 43210"
+                id="email"
+                type="email"
+                placeholder="alex@example.com"
+                value={email}
+                onChange={(e) =>
+                  setEmail(e.target.value)
+                }
+                autoComplete="email"
               />
             </div>
           </div>
 
           {/* Password */}
+
           <div className={styles.inputGroup}>
             <label htmlFor="password">
               Password
@@ -81,65 +165,39 @@ const CaptainLogin = () => {
                 id="password"
                 type="password"
                 placeholder="Enter your password"
+                value={password}
+                onChange={(e) =>
+                  setPassword(e.target.value)
+                }
+                autoComplete="current-password"
               />
             </div>
           </div>
 
+          {/* Error */}
+
+          {error && (
+            <p className={styles.error}>
+              {error}
+            </p>
+          )}
+
           {/* Login */}
+
           <button
             type="submit"
             className={styles.loginButton}
+            disabled={loading}
           >
-            Sign In as Captain
-          </button>
-
-          {/* Divider */}
-          <div className={styles.divider}>
-            <span />
-            <p>or</p>
-            <span />
-          </div>
-
-          {/* Google */}
-          <button
-            type="button"
-            className={styles.googleButton}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-            >
-              <path
-                d="M17.1 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.5c-.2 1-.8 1.9-1.7 2.4v2h2.7c1.6-1.5 2.6-3.7 2.6-6Z"
-                fill="#4285F4"
-              />
-
-              <path
-                d="M9 18c2.2 0 4.1-.7 5.5-2l-2.7-2c-.7.5-1.7.8-2.8.8-2.2 0-4-1.4-4.6-3.4H1.6v2C3 16 5.8 18 9 18Z"
-                fill="#34A853"
-              />
-
-              <path
-                d="M4.4 11.4A5.4 5.4 0 0 1 4.1 9c0-.8.1-1.6.3-2.4V4.6H1.6A9 9 0 0 0 0 9c0 1.5.4 2.8 1 4l3.4-1.6Z"
-                fill="#FBBC05"
-              />
-
-              <path
-                d="M9 3.6c1.2 0 2.3.4 3.2 1.2l2.4-2.4C13.1.7 11.2 0 9 0 5.8 0 3 2 1.6 4.6l2.8 2C5 4.9 6.8 3.6 9 3.6Z"
-                fill="#EA4335"
-              />
-            </svg>
-
-            Continue with Google
+            {loading
+              ? "Signing in..."
+              : "Sign In as Captain"}
           </button>
         </form>
       </main>
 
-      {/* =====================================
-          REGISTER
-      ====================================== */}
+      {/* REGISTER */}
+
       <footer className={styles.footer}>
         <p>
           New captain?{" "}
@@ -149,7 +207,7 @@ const CaptainLogin = () => {
               navigate("/captain-register")
             }
           >
-            Register to drive
+            Register as Captain
           </button>
         </p>
       </footer>

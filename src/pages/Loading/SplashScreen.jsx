@@ -11,7 +11,7 @@ const SplashScreen = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate("/welcome");
-    }, 3000);
+    }, 500);
 
     return () => clearTimeout(timer);
   }, [navigate]);

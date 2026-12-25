@@ -17,26 +17,26 @@ const RiderHome = () => {
   const navigate = useNavigate();
   const {theme} = useTheme();
 
-  const quickDests = [
-    {
-      icon: "🏠",
-      label: "Home",
-      sub: "4.2 km away",
-      time: "12 min",
-    },
-    {
-      icon: "💼",
-      label: "Work",
-      sub: "8.7 km away",
-      time: "22 min",
-    },
-    {
-      icon: "🍽️",
-      label: "Barbeque",
-      sub: "2.1 km away",
-      time: "7 min",
-    },
-  ];
+  // const quickDests = [
+  //   {
+  //     icon: "🏠",
+  //     label: "Home",
+  //     sub: "4.2 km away",
+  //     time: "12 min",
+  //   },
+  //   {
+  //     icon: "💼",
+  //     label: "Work",
+  //     sub: "8.7 km away",
+  //     time: "22 min",
+  //   },
+  //   {
+  //     icon: "🍽️",
+  //     label: "Barbeque",
+  //     sub: "2.1 km away",
+  //     time: "7 min",
+  //   },
+  // ];
 
   return (
     <div className={styles.container}>
@@ -140,7 +140,7 @@ const RiderHome = () => {
           </button>
 
           {/* Quick Select */}
-          <div className={styles.quickSection}>
+          {/* <div className={styles.quickSection}>
             <p className={styles.sectionTitle}>
               Quick Select
             </p>
@@ -191,7 +191,7 @@ const RiderHome = () => {
                 )
               )}
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Bottom Navigation */}

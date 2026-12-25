@@ -5,7 +5,7 @@ import { useTheme } from "../../context/useTheme";
 
 const Auth = () => {
   const navigate = useNavigate();
-  const {theme} = useTheme();
+  const { theme } = useTheme();
 
   return (
     <div className={styles.container}>
@@ -28,21 +28,25 @@ const Auth = () => {
                 in one beautifully crafted app.
               </p>
             </div>
+            <div className={styles.buttonsContainer}>
+              <div className={styles.buttons}>
+                <button
+                  className={styles.primaryBtn}
+                  onClick={() => navigate("/login")}
+                >
+                  Join as User
+                </button>
+              </div>
 
-            <div className={styles.buttons}>
-              <button className={styles.primaryBtn} onClick={() => navigate("/register")}>Get Started</button>
+              <div className={styles.buttons}>
+                <button
+                  className={styles.primaryBtn}
+                  onClick={() => navigate("/captain-login")}
+                >
+                  Join as Captain
+                </button>
+              </div>
             </div>
-
-            <p className={styles.signIn}>
-              Already have an account?{" "}
-              <button
-                type="button"
-                className={styles.signInBtn}
-                onClick={() => navigate("/login")}
-              >
-                Sign in
-              </button>
-            </p>
           </div>
         </div>
       </div>
