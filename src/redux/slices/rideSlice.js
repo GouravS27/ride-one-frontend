@@ -33,9 +33,19 @@ const rideSlice = createSlice({
     setCurrentRide: (state, action) => {
       state.currentRide = action.payload;
     },
+    updateRide: (state, action) => {
+      if (state.currentRide?._id === action.payload._id) {
+        Object.assign(state.currentRide, action.payload);
+      }
+    },
   },
 });
 
-export const { setTrip, setFare, setVehicleType, setCurrentRide } =
-  rideSlice.actions;
+export const {
+  setTrip,
+  setFare,
+  setVehicleType,
+  setCurrentRide,
+  updateRide,
+} = rideSlice.actions;
 export default rideSlice.reducer;

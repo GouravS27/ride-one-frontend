@@ -390,3 +390,38 @@
     opacity: 1;
   }
 }
+
+.otpWrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.otpSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid #555;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.otpWrapper:focus-within .otpActive {
+  border-color: #4f46e5;
+}
+
+.otpInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+
+.otpError {
+  color: #ef4444;
+  margin-bottom: 8px;
+}

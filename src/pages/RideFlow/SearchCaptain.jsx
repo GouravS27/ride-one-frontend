@@ -1,43 +1,41 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { Car, X } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./SearchCaptain.module.scss";
 import { useTheme } from "../../context/useTheme";
 
+const vehicleNames = { motorcycle: "Bike", auto: "Auto", car: "Car" };
+
 const SearchCaptain = () => {
   const navigate = useNavigate();
-  const {theme} = useTheme();
+  const { theme } = useTheme();
+  const ride = useSelector((state) => state.ride.currentRide);
+  const status = ride?.status;
+
+  // a captain accepted
+  useEffect(() => {
+    if (status && status !== "pending") navigate("/captain-assigned");
+  }, [status, navigate]);
+
+  if (!ride) return <Navigate to="/destination-search" replace />;
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          FULL SCREEN MAP
-      ====================================== */}
       <div className={styles.map}>
-        <CityMap
-          theme={theme}
-          variant="pickup"
-        />
+        <CityMap theme={theme} variant="pickup" />
       </div>
 
-      {/* =====================================
-          SEARCH ANIMATION
-      ====================================== */}
       <div className={styles.searchAnimation}>
-        {/* Rings */}
         {[0, 1, 2].map((index) => (
           <motion.div
             key={index}
             className={styles.ring}
-            style={{
-              inset: -(index + 1) * 30,
-            }}
-            animate={{
-              opacity: [0.6, 0],
-              scale: [1, 1.4],
-            }}
+            style={{ inset: -(index + 1) * 30 }}
+            animate={{ opacity: [0.6, 0], scale: [1, 1.4] }}
             transition={{
               duration: 2,
               delay: index * 0.6,
@@ -47,40 +45,23 @@ const SearchCaptain = () => {
           />
         ))}
 
-        {/* Car */}
         <div className={styles.carCircle}>
           <Car size={28} />
         </div>
       </div>
 
-      {/* =====================================
-          BOTTOM SHEET
-      ====================================== */}
       <div className={styles.bottomSheet}>
-        {/* Handle */}
         <div className={styles.handleWrapper}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.sheetContent}>
-          {/* Animated dots */}
           <div className={styles.loadingDots}>
             {[0, 1, 2].map((index) => (
               <motion.div
                 key={index}
                 className={styles.loadingDot}
-                animate={{
-                  opacity: [
-                    0.3,
-                    1,
-                    0.3,
-                  ],
-                  scale: [
-                    0.8,
-                    1.2,
-                    0.8,
-                  ],
-                }}
+                animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
                 transition={{
                   duration: 1.2,
                   delay: index * 0.2,
@@ -90,34 +71,22 @@ const SearchCaptain = () => {
             ))}
           </div>
 
-          {/* Heading */}
-          <h2>
-            Finding your captain
-          </h2>
-
+          <h2>Finding your captain</h2>
           <p className={styles.subtitle}>
-            Matching you with the best
-            driver nearby...
+            Matching you with the best driver nearby...
           </p>
 
-          {/* Ride information */}
           <div className={styles.rideInfo}>
             <span>
-              Comfort · ₹229
+              {vehicleNames[ride.vehicleType]} · ₹{ride.fare}
             </span>
-
-            <span>
-              India Gate
-            </span>
+            <span>{ride.destination.split(",")[0]}</span>
           </div>
 
-          {/* Cancel */}
           <button
             type="button"
             className={styles.cancelButton}
-            onClick={() =>
-              navigate("/ride-types")
-            }
+            onClick={() => navigate("/ride-types")}
           >
             <X size={18} />
             Cancel Search

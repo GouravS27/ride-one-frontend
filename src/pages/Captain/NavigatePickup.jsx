@@ -1,136 +1,164 @@
-import {
-  Navigation,
-  PhoneCall,
-  MessageSquare,
-} from "lucide-react";
-
-import styles from "./NavigatePickup.module.scss";
+import { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Navigation, PhoneCall, MessageSquare } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
+import axiosApi from "../../api/api";
+import { setActiveRide } from "../../redux/slices/captainSlice";
+import styles from "./NavigatePickup.module.scss";
 
-const NavigatePickupScreen = ({ theme, navigate }) => {
+const NavigatePickupScreen = ({ theme }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { activeRide: ride, location } = useSelector((state) => state.captain);
+  const [trip, setTrip] = useState(null); // captain -> pickup
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const origin = location?.address;
+  const pickup = ride?.pickup;
+
+  useEffect(() => {
+    if (!origin || !pickup) return;
+
+    axiosApi
+      .post("/map/map/get-distance-time", { origin, destination: pickup })
+      .then(({ data }) => setTrip(data))
+      .catch((err) => console.error("Pickup distance failed:", err));
+  }, [origin, pickup]);
+
+  // empty after a page refresh
+  if (!ride) return <Navigate to="/captain-dashboard" replace />;
+
+  const km = trip ? `${(trip.distance.value / 1000).toFixed(1)} km` : "--";
+  const eta = trip ? `~${Math.round(trip.duration.value / 60)} min` : "--";
+
+  const handleOtp = (e) => {
+    setOtp(e.target.value.replace(/\D/g, "").slice(0, 6)); // digits only
+    setError("");
+  };
+
+  const startRide = async () => {
+    try {
+      setLoading(true);
+
+      const { data } = await axiosApi.post("/ride/ride/start-ride", {
+        rideId: ride._id,
+        otp,
+      });
+
+      dispatch(setActiveRide(data));
+      navigate("/captain-ride-progress");
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not start the ride");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className={styles.container}>
-
-      {/* Map */}
       <div className={styles.map}>
         <CityMap theme={theme} variant="captain" />
       </div>
 
-
-      {/* Pickup navigation header */}
       <div className={styles.topBar}>
         <div className={styles.topCard}>
-
           <div className={styles.statusDot} />
 
           <div className={styles.topInfo}>
-            <p className={styles.topLabel}>
-              Heading to pickup
-            </p>
-
+            <p className={styles.topLabel}>Heading to pickup</p>
             <p className={styles.topDestination}>
-              Connaught Place · 0.8 km · 3 min
+              {ride.pickup} · {km} · {eta}
             </p>
           </div>
 
-          <button className={styles.navigationButton}>
+          <button type="button" className={styles.navigationButton}>
             <Navigation size={16} />
           </button>
-
         </div>
       </div>
 
-      {/* Bottom sheet */}
       <div className={styles.bottomSheet}>
-
-        {/* Handle */}
         <div className={styles.handleContainer}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.content}>
-
-          {/* Rider */}
           <div className={styles.rider}>
-
-            <div className={styles.avatar}>
-              👤
-            </div>
+            <div className={styles.avatar}>👤</div>
 
             <div className={styles.riderInfo}>
-              <p className={styles.riderName}>
-                Priya Mehta
-              </p>
-
-              {/* Replace with your Stars component */}
-              <div>⭐⭐⭐⭐⭐</div>
+              <p className={styles.riderName}>Rider</p>
+              <div>{ride.destination}</div>
             </div>
 
             <div className={styles.actions}>
-
-              <button className={styles.actionButton}>
+              <button type="button" className={styles.actionButton}>
                 <PhoneCall size={18} />
               </button>
-
-              <button className={styles.actionButton}>
+              <button type="button" className={styles.actionButton}>
                 <MessageSquare size={18} />
               </button>
-
             </div>
-
           </div>
 
-          {/* Ride information */}
           <div className={styles.rideInfo}>
-
             <div className={styles.infoCard}>
-              <p className={styles.infoValue}>
-                0.8 km
-              </p>
-
-              <p className={styles.infoLabel}>
-                to pickup
-              </p>
+              <p className={styles.infoValue}>{km}</p>
+              <p className={styles.infoLabel}>to pickup</p>
             </div>
 
             <div className={styles.infoCard}>
-              <p className={styles.infoValue}>
-                ~3 min
-              </p>
-
-              <p className={styles.infoLabel}>
-                ETA
-              </p>
+              <p className={styles.infoValue}>{eta}</p>
+              <p className={styles.infoLabel}>ETA</p>
             </div>
 
             <div className={styles.infoCard}>
-              <p
-                className={`${styles.infoValue} ${styles.earning}`}
-              >
-                ₹229
+              <p className={`${styles.infoValue} ${styles.earning}`}>
+                ₹{ride.fare}
               </p>
-
-              <p className={styles.infoLabel}>
-                earning
-              </p>
+              <p className={styles.infoLabel}>earning</p>
             </div>
-
           </div>
 
-          {/* Arrived */}
-          <button
-            className={styles.arrivedButton}
-            onClick={() =>
-              navigate("captain-ride-progress")
-            }
-          >
-            I Arrived at Pickup
-          </button>
+          {/* OTP slots: one invisible input over 6 boxes */}
+          <div className={styles.otpWrapper}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <span
+                key={i}
+                className={`${styles.otpSlot} ${
+                  i === otp.length ? styles.otpActive : ""
+                }`}
+              >
+                {otp[i]}
+              </span>
+            ))}
 
+            <input
+              className={styles.otpInput}
+              value={otp}
+              onChange={handleOtp}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              aria-label="Enter ride OTP"
+            />
+          </div>
+
+          {error && <p className={styles.otpError}>{error}</p>}
+
+          <button
+            type="button"
+            className={styles.arrivedButton}
+            onClick={startRide}
+            disabled={loading || otp.length !== 6}
+          >
+            {loading ? "Starting..." : "Start Ride"}
+          </button>
         </div>
       </div>
-
     </div>
   );
 };

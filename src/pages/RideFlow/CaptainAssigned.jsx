@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import {
-  Star,
   Car,
   PhoneCall,
   MessageSquare,
@@ -14,147 +15,89 @@ import { useTheme } from "../../context/useTheme";
 
 const CaptainAssigned = () => {
   const navigate = useNavigate();
-  const {theme} = useTheme();
+  const { theme } = useTheme();
+  const ride = useSelector((state) => state.ride.currentRide);
+  const status = ride?.status;
+
+  // captain entered the correct OTP
+  useEffect(() => {
+    if (status === "ongoing") navigate("/ride-in-progress");
+  }, [status, navigate]);
+
+  if (!ride) return <Navigate to="/destination-search" replace />;
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          FULL SCREEN MAP
-      ====================================== */}
       <div className={styles.map}>
-        <CityMap
-          theme={theme}
-          variant="captain"
-        />
+        <CityMap theme={theme} variant="captain" />
       </div>
 
-      {/* =====================================
-          CAPTAIN ETA
-      ====================================== */}
       <div className={styles.etaBadge}>
-        <p>Captain · 4 min away</p>
+        <p>Captain is on the way</p>
       </div>
 
-      {/* =====================================
-          BOTTOM SHEET
-      ====================================== */}
       <div className={styles.bottomSheet}>
-        {/* Handle */}
         <div className={styles.handleWrapper}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.sheetContent}>
-          {/* =================================
-              ETA BANNER
-          ================================== */}
           <div className={styles.etaBanner}>
             <div className={styles.etaStatus}>
               <span />
-
-              <p>
-                Captain assigned!
-              </p>
+              <p>Captain assigned!</p>
             </div>
-
-            <strong>ETA 4 min</strong>
+            <strong>OTP {ride.otp}</strong>
           </div>
 
-          {/* =================================
-              CAPTAIN CARD
-          ================================== */}
           <div className={styles.captainCard}>
             <div className={styles.captainDetails}>
-              {/* Avatar */}
               <div className={styles.avatarWrapper}>
-                <div className={styles.avatar}>
-                  👨
-                </div>
-
-                <span
-                  className={styles.onlineDot}
-                />
+                <div className={styles.avatar}>👨</div>
+                <span className={styles.onlineDot} />
               </div>
 
-              {/* Information */}
               <div className={styles.info}>
-                <p className={styles.name}>
-                  Rahul Sharma
-                </p>
-
-                <div className={styles.rating}>
-                  <Star
-                    size={13}
-                    fill="#F59E0B"
-                    className={
-                      styles.star
-                    }
-                  />
-
-                  <span>4.92</span>
-
-                  <small>
-                    · 3,241 trips
-                  </small>
-                </div>
-
+                <p className={styles.name}>Your captain</p>
                 <div className={styles.vehicle}>
                   <Car size={13} />
-
                   <span>
-                    Honda City · Silver
+                    {ride.pickup.split(",")[0]} →{" "}
+                    {ride.destination.split(",")[0]}
                   </span>
                 </div>
               </div>
 
-              {/* Number Plate */}
               <div className={styles.plate}>
-                <strong>DL 3C</strong>
-                <strong>AB 2024</strong>
+                <strong>₹{ride.fare}</strong>
               </div>
             </div>
           </div>
 
-          {/* =================================
-              ACTION BUTTONS
-          ================================== */}
           <div className={styles.actions}>
             <button type="button">
               <PhoneCall size={20} />
               <span>Call</span>
             </button>
-
             <button type="button">
               <MessageSquare size={20} />
               <span>Message</span>
             </button>
-
             <button type="button">
               <Share2 size={20} />
               <span>Share</span>
             </button>
           </div>
 
-          {/* =================================
-              BOTTOM ACTIONS
-          ================================== */}
           <div className={styles.bottomActions}>
             <button
               type="button"
               className={styles.liveMapButton}
-              onClick={() =>
-                navigate(
-                  "/ride-in-progress"
-                )
-              }
+              onClick={() => navigate("/ride-in-progress")}
             >
               View Live Map
             </button>
-
-            <button
-              type="button"
-              className={styles.safetyButton}
-            >
+            <button type="button" className={styles.safetyButton}>
               <AlertTriangle size={18} />
             </button>
           </div>

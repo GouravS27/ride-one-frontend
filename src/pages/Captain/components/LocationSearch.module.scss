@@ -1,0 +1,33 @@
+.wrapper {
+  margin-top: 8px;
+}
+
+.input,
+.list {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1c1b29;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.input {
+  padding: 12px;
+}
+
+.list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 4px;
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-align: left;
+  }
+}

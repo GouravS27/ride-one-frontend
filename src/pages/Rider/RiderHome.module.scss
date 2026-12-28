@@ -148,17 +148,13 @@
   }
 }
 
-.locationDot {
-  width: 14px;
-  height: 14px;
+.locationIcon {
+  width: 24px;
+  height: 24px;
 
   flex-shrink: 0;
 
-  border-radius: 50%;
-
-  background: var(--color-success);
-
-  box-shadow: 0 0 8px var(--color-success);
+  object-fit: contain;
 }
 
 .notificationButton {
@@ -301,6 +297,36 @@
 
 .sheetContent {
   padding: 0 20px 16px;
+}
+
+/* ==========================================
+   TAGLINE
+========================================== */
+
+.taglineWrapper {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+
+  text-align: center;
+
+  margin-bottom: 16px;
+}
+
+.tagline {
+  font-weight: 600;
+  font-size: 18px;
+  text-align: center;
+
+  color: var(--color-primary)
+}
+
+.searchText {
+  font-weight: 600;
+  font-size: 16px;
+
+  color: var(--color-text-primary);
 }
 
 /* ==========================================

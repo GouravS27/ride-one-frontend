@@ -14,8 +14,7 @@ const vehicles = {
 };
 
 const paymentMethods = [
-  { id: "upi", icon: "📱", label: "UPI" },
-  { id: "card", icon: "💳", label: "Card" },
+  { id: "wallet", icon: "📱", label: "RideOne Wallet" },
   { id: "cash", icon: "💵", label: "Cash" },
 ];
 

@@ -62,7 +62,7 @@ const RoutePreview = () => {
           onClick={() => navigate("/destination-search")}
           aria-label="Go back"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={22} />
         </button>
       </div>
 

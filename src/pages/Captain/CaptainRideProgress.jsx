@@ -1,127 +1,105 @@
-import {
-  AlertTriangle,
-  MessageSquare,
-  PhoneCall,
-} from "lucide-react";
-
-import styles from "./CaptainRideProgress.module.scss";
+import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { AlertTriangle, MessageSquare, PhoneCall } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
+import axiosApi from "../../api/api";
+import { setActiveRide } from "../../redux/slices/captainSlice";
+import styles from "./CaptainRideProgress.module.scss";
 
-const CaptainRideProgressScreen = ({ theme, navigate }) => {
+const CaptainRideProgressScreen = ({ theme }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const ride = useSelector((state) => state.captain.activeRide);
+  const [loading, setLoading] = useState(false);
+
+  // empty after a page refresh
+  if (!ride) return <Navigate to="/captain-dashboard" replace />;
+
+  const endTrip = async () => {
+    try {
+      setLoading(true);
+
+      const { data } = await axiosApi.post("/ride/ride/end-ride", {
+        rideId: ride._id,
+      });
+
+      dispatch(setActiveRide(data)); // status: completed
+      navigate("/earnings");
+    } catch (error) {
+      alert(error.response?.data?.message || "Could not end the ride");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className={styles.container}>
-
-      {/* Map */}
       <div className={styles.map}>
         <CityMap theme={theme} variant="tracking" />
       </div>
 
-
-      {/* Top ride information */}
       <div className={styles.topBar}>
         <div className={styles.topCard}>
-
           <div className={styles.topContent}>
-
             <div className={styles.topInfo}>
-              <p className={styles.topLabel}>
-                Ride in progress
-              </p>
-
+              <p className={styles.topLabel}>Ride in progress</p>
               <p className={styles.destination}>
-                India Gate · 2.1 km left
+                {ride.destination.split(",")[0]} ·{" "}
+                {(ride.distance / 1000).toFixed(1)} km trip
               </p>
             </div>
 
             <div className={styles.earning}>
-              <p className={styles.earningAmount}>
-                ₹229
-              </p>
-
-              <p className={styles.earningLabel}>
-                current earning
-              </p>
-            </div>
-
-          </div>
-
-          {/* Progress */}
-          <div className={styles.progressContainer}>
-            <div className={styles.progressTrack}>
-              <div className={styles.progress} />
+              <p className={styles.earningAmount}>₹{ride.fare}</p>
+              <p className={styles.earningLabel}>ride fare</p>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* Bottom sheet */}
       <div className={styles.bottomSheet}>
-
-        {/* Handle */}
         <div className={styles.handleContainer}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.content}>
-
-          {/* Rider */}
           <div className={styles.rider}>
-
-            <div className={styles.avatar}>
-              👤
-            </div>
+            <div className={styles.avatar}>👤</div>
 
             <div className={styles.riderInfo}>
-              <p className={styles.riderName}>
-                Priya Mehta
-              </p>
-
-              <p className={styles.riderDestination}>
-                India Gate, Rajpath
-              </p>
+              <p className={styles.riderName}>Rider</p>
+              <p className={styles.riderDestination}>{ride.destination}</p>
             </div>
 
             <div className={styles.actions}>
-
-              <button className={styles.actionButton}>
+              <button type="button" className={styles.actionButton}>
                 <PhoneCall size={16} />
               </button>
-
-              <button className={styles.actionButton}>
+              <button type="button" className={styles.actionButton}>
                 <MessageSquare size={16} />
               </button>
-
             </div>
-
           </div>
 
-          {/* Actions */}
           <div className={styles.buttons}>
-
-            <button className={styles.reportButton}>
-              <AlertTriangle
-                size={16}
-                className={styles.reportIcon}
-              />
+            <button type="button" className={styles.reportButton}>
+              <AlertTriangle size={16} className={styles.reportIcon} />
               Report
             </button>
 
             <button
-              onClick={() =>
-                navigate("captain-earnings")
-              }
+              type="button"
               className={styles.endButton}
+              onClick={endTrip}
+              disabled={loading}
             >
-              End Trip
+              {loading ? "Ending..." : "End Trip"}
             </button>
-
           </div>
-
         </div>
       </div>
-
     </div>
   );
 };

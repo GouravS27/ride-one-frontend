@@ -1,79 +1,57 @@
-import { useState } from "react";
-import {
-  Car,
-  DollarSign,
-  Star,
-} from "lucide-react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Car, DollarSign, Star } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
-
-import styles from "./CaptainDashboard.module.scss";
 import CaptainNav from "./components/CaptainNav";
+import LocationSearch from "./components/LocationSearch";
+import { setOnline } from "../../redux/slices/captainSlice";
+import styles from "./CaptainDashboard.module.scss";
 
-const CaptainDashboard = ({ theme , navigate }) => {
-  const [online, setOnline] = useState(true);
+const stats = [
+  { label: "Earnings", value: "₹1,840", icon: DollarSign, type: "earnings" },
+  { label: "Rides", value: "12", icon: Car, type: "rides" },
+  { label: "Rating", value: "4.92", icon: Star, type: "rating" },
+];
 
-  const stats = [
-    {
-      label: "Earnings",
-      value: "₹1,840",
-      icon: DollarSign,
-      type: "earnings",
-    },
-    {
-      label: "Rides",
-      value: "12",
-      icon: Car,
-      type: "rides",
-    },
-    {
-      label: "Rating",
-      value: "4.92",
-      icon: Star,
-      type: "rating",
-    },
-  ];
+const quickStats = [
+  { label: "Online", value: "4h 23m" },
+  { label: "Accepted", value: "92%" },
+  { label: "Cancelled", value: "2%" },
+];
 
-  const quickStats = [
-    {
-      label: "Online",
-      value: "4h 23m",
-    },
-    {
-      label: "Accepted",
-      value: "92%",
-    },
-    {
-      label: "Cancelled",
-      value: "2%",
-    },
-  ];
+const CaptainDashboard = ({ theme }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { online, location, incomingRide } = useSelector(
+    (state) => state.captain,
+  );
+
+  // open the popup when a new ride arrives
+  useEffect(() => {
+    if (incomingRide) navigate("/incoming-ride");
+  }, [incomingRide, navigate]);
+
+  const getSubtitle = () => {
+    if (!online) return "Not accepting rides";
+    if (!location) return "Set your location to get rides";
+    return "Ready to accept rides";
+  };
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          MAP
-      ====================================== */}
-
       <div className={styles.map}>
-        <CityMap
-          theme={theme}
-          variant="home"
-        />
+        <CityMap theme={theme} variant="home" />
       </div>
 
-      {/* =====================================
-          ONLINE STATUS
-      ====================================== */}
-
+      {/* online status + current location */}
       <div className={styles.statusWrapper}>
         <div className={styles.statusCard}>
           <div className={styles.statusInfo}>
             <div
               className={`${styles.statusIcon} ${
-                online
-                  ? styles.online
-                  : styles.offline
+                online ? styles.online : styles.offline
               }`}
             >
               <Car size={20} />
@@ -81,131 +59,68 @@ const CaptainDashboard = ({ theme , navigate }) => {
 
             <div>
               <p className={styles.statusTitle}>
-                {online
-                  ? "You are Online"
-                  : "You are Offline"}
+                {online ? "You are Online" : "You are Offline"}
               </p>
-
-              <p className={styles.statusSubtitle}>
-                {online
-                  ? "Ready to accept rides"
-                  : "Not accepting rides"}
-              </p>
+              <p className={styles.statusSubtitle}>{getSubtitle()}</p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() => setOnline(!online)}
+            onClick={() => dispatch(setOnline(!online))}
             className={`${styles.toggle} ${
-              online
-                ? styles.toggleOn
-                : styles.toggleOff
+              online ? styles.toggleOn : styles.toggleOff
             }`}
+            aria-label="Toggle online status"
           >
             <span
               className={`${styles.toggleKnob} ${
-                online
-                  ? styles.knobRight
-                  : styles.knobLeft
+                online ? styles.knobRight : styles.knobLeft
               }`}
             />
           </button>
         </div>
+
+        <LocationSearch />
       </div>
 
-      {/* =====================================
-          BOTTOM PANEL
-      ====================================== */}
-
       <div className={styles.bottomPanel}>
-        {/* Handle */}
         <div className={styles.handleWrapper}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.panelContent}>
-          {/* =================================
-              TODAY'S STATS
-          ================================== */}
-
           <div className={styles.statsGrid}>
-            {stats.map(
-              ({
-                label,
-                value,
-                icon: Icon,
-                type,
-              }) => (
-                <div
-                  key={label}
-                  className={`${styles.statCard} ${
-                    styles[type]
-                  }`}
-                >
-                  <Icon
-                    size={18}
-                    className={styles.statIcon}
-                  />
-
-                  <p className={styles.statValue}>
-                    {value}
-                  </p>
-
-                  <p className={styles.statLabel}>
-                    {label}
-                  </p>
-                </div>
-              )
-            )}
+            {stats.map(({ label, value, icon: Icon, type }) => (
+              <div
+                key={label}
+                className={`${styles.statCard} ${styles[type]}`}
+              >
+                <Icon size={18} className={styles.statIcon} />
+                <p className={styles.statValue}>{value}</p>
+                <p className={styles.statLabel}>{label}</p>
+              </div>
+            ))}
           </div>
 
-          {/* =================================
-              ACCEPT RIDE CTA
-          ================================== */}
-
-          <button
-            type="button"
-            className={styles.acceptButton}
-            onClick={() =>
-              navigate("incoming-ride")
-            }
-          >
-            Wait for Next Ride
-          </button>
-
-          {/* =================================
-              QUICK STATS
-          ================================== */}
-
           <div className={styles.quickStats}>
-            {quickStats.map(
-              ({ label, value }, index) => (
-                <div
-                  key={label}
-                  className={`${styles.quickStat} ${
-                    index > 0
-                      ? styles.withBorder
-                      : ""
-                  }`}
-                >
-                  <p className={styles.quickValue}>
-                    {value}
-                  </p>
-
-                  <p className={styles.quickLabel}>
-                    {label}
-                  </p>
-                </div>
-              )
-            )}
+            {quickStats.map(({ label, value }, index) => (
+              <div
+                key={label}
+                className={`${styles.quickStat} ${
+                  index > 0 ? styles.withBorder : ""
+                }`}
+              >
+                <p className={styles.quickValue}>{value}</p>
+                <p className={styles.quickLabel}>{label}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Captain Navigation */}
         <CaptainNav
           active="captain-dashboard"
-          navigate={navigate}
+          navigate={(path) => navigate(`/${path}`)}
         />
       </div>
     </div>
