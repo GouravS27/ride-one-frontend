@@ -5,6 +5,9 @@ const initialState = {
   destination: null,
   distance: null,
   duration: null,
+  fare: null,
+  vehicleType: null,
+  currentRide: null,
 };
 
 const rideSlice = createSlice({
@@ -17,9 +20,22 @@ const rideSlice = createSlice({
       state.destination = destination;
       state.distance = distance;
       state.duration = duration;
+      state.fare = null;
+      state.vehicleType = null;
+      state.currentRide = null;
+    },
+    setFare: (state, action) => {
+      state.fare = action.payload;
+    },
+    setVehicleType: (state, action) => {
+      state.vehicleType = action.payload;
+    },
+    setCurrentRide: (state, action) => {
+      state.currentRide = action.payload;
     },
   },
 });
 
-export const { setTrip } = rideSlice.actions;
+export const { setTrip, setFare, setVehicleType, setCurrentRide } =
+  rideSlice.actions;
 export default rideSlice.reducer;

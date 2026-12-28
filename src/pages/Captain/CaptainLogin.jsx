@@ -17,8 +17,8 @@ const CaptainLogin = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("captain@gmail.com");
+  const [password, setPassword] = useState("Test@123");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

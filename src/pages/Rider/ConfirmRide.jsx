@@ -1,61 +1,67 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  ChevronLeft,
-  CheckCircle,
-  Gift,
-  Shield,
-} from "lucide-react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { ChevronLeft, CheckCircle, Shield } from "lucide-react";
 
+import axiosApi from "../../api/api";
+import { setCurrentRide } from "../../redux/slices/rideSlice";
 import styles from "./ConfirmRide.module.scss";
+
+const vehicles = {
+  motorcycle: { icon: "🏍️", name: "Bike" },
+  auto: { icon: "🛺", name: "Auto" },
+  car: { icon: "🚗", name: "Car" },
+};
+
+const paymentMethods = [
+  { id: "upi", icon: "📱", label: "UPI" },
+  { id: "card", icon: "💳", label: "Card" },
+  { id: "cash", icon: "💵", label: "Cash" },
+];
 
 const ConfirmRide = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [payment, setPayment] = useState("cash");
+  const [loading, setLoading] = useState(false);
 
-  const [payment, setPayment] = useState("upi");
+  const { pickup, destination, distance, duration, fare, vehicleType } =
+    useSelector((state) => state.ride);
 
-  const paymentMethods = [
-    {
-      id: "upi",
-      icon: "📱",
-      label: "UPI — alex@paytm",
-    },
-    {
-      id: "card",
-      icon: "💳",
-      label: "Visa •••• 4242",
-    },
-    {
-      id: "cash",
-      icon: "💵",
-      label: "Cash",
-    },
-    {
-      id: "wallet",
-      icon: "👛",
-      label: "RideX Wallet — ₹850",
-    },
-  ];
+  if (!pickup || !destination || !distance || !duration || !fare || !vehicleType) {
+    return <Navigate to="/destination-search" replace />;
+  }
 
-  const fareBreakdown = [
-    ["Base fare", "₹80"],
-    ["Distance (3.4 km × ₹14)", "₹48"],
-    ["Surge (1.2×)", "₹26"],
-    ["Platform fee", "₹5"],
-  ];
+  const vehicle = vehicles[vehicleType];
+  const total = fare[vehicleType];
+
+  const handleConfirm = async () => {
+    try {
+      setLoading(true);
+
+      const { data } = await axiosApi.post("/ride/ride/create", {
+        pickup: pickup.address,
+        destination: destination.address,
+        vehicleType,
+      });
+
+      dispatch(setCurrentRide(data));
+      navigate("/searching-captain");
+    } catch (error) {
+      console.error("Create ride failed:", error);
+      alert("Could not create the ride");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          HEADER
-      ====================================== */}
       <header className={styles.header}>
         <button
           type="button"
           className={styles.backButton}
-          onClick={() =>
-            navigate("/ride-types")
-          }
+          onClick={() => navigate("/ride-types")}
           aria-label="Go back"
         >
           <ChevronLeft size={20} />
@@ -66,203 +72,87 @@ const ConfirmRide = () => {
         </div>
       </header>
 
-      {/* =====================================
-          CONTENT
-      ====================================== */}
       <main className={styles.content}>
-        {/* =================================
-            ROUTE CARD
-        ================================== */}
         <div className={styles.card}>
           <div className={styles.route}>
             <div className={styles.routeIndicator}>
-              <span
-                className={styles.pickupDot}
-              />
-
-              <span
-                className={styles.routeLine}
-              />
-
-              <span
-                className={styles.dropDot}
-              />
+              <span className={styles.pickupDot} />
+              <span className={styles.routeLine} />
+              <span className={styles.dropDot} />
             </div>
 
             <div className={styles.routeDetails}>
               <div>
-                <p className={styles.label}>
-                  Pickup
-                </p>
-
-                <p className={styles.value}>
-                  Connaught Place, New Delhi
-                </p>
+                <p className={styles.label}>Pickup</p>
+                <p className={styles.value}>{pickup.address}</p>
               </div>
 
               <div>
-                <p className={styles.label}>
-                  Drop-off
-                </p>
-
-                <p className={styles.value}>
-                  India Gate, Rajpath, New Delhi
-                </p>
+                <p className={styles.label}>Drop-off</p>
+                <p className={styles.value}>{destination.address}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* =================================
-            RIDE TYPE
-        ================================== */}
         <div className={styles.card}>
           <div className={styles.rideType}>
-            <span className={styles.rideIcon}>
-              🚙
-            </span>
+            <span className={styles.rideIcon}>{vehicle.icon}</span>
 
             <div className={styles.rideInfo}>
-              <p>Comfort</p>
-
+              <p>{vehicle.name}</p>
               <span>
-                4 seats · ~6 min away
+                {(distance.value / 1000).toFixed(1)} km · ~
+                {Math.round(duration.value / 60)} min trip
               </span>
             </div>
 
             <button
               type="button"
               className={styles.changeButton}
-              onClick={() =>
-                navigate("/ride-types")
-              }
+              onClick={() => navigate("/ride-types")}
             >
               Change
             </button>
           </div>
-        </div>
-
-        {/* =================================
-            FARE BREAKDOWN
-        ================================== */}
-        <div className={styles.card}>
-          <p className={styles.sectionTitle}>
-            Fare Breakdown
-          </p>
-
-          <div className={styles.fareList}>
-            {fareBreakdown.map(
-              ([label, value]) => (
-                <div
-                  className={styles.fareRow}
-                  key={label}
-                >
-                  <span>{label}</span>
-
-                  <strong>{value}</strong>
-                </div>
-              )
-            )}
-          </div>
 
           <div className={styles.total}>
             <span>Total</span>
-
-            <strong>₹229</strong>
+            <strong>₹{total}</strong>
           </div>
         </div>
 
-        {/* =================================
-            PAYMENT
-        ================================== */}
         <div className={styles.card}>
-          <p className={styles.sectionTitle}>
-            Payment Method
-          </p>
+          <p className={styles.sectionTitle}>Payment Method</p>
 
           <div className={styles.paymentList}>
-            {paymentMethods.map(
-              ({
-                id,
-                icon,
-                label,
-              }) => {
-                const selected =
-                  payment === id;
-
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    className={`${styles.paymentItem} ${
-                      selected
-                        ? styles.selected
-                        : ""
-                    }`}
-                    onClick={() =>
-                      setPayment(id)
-                    }
-                  >
-                    <span
-                      className={
-                        styles.paymentIcon
-                      }
-                    >
-                      {icon}
-                    </span>
-
-                    <span
-                      className={
-                        styles.paymentLabel
-                      }
-                    >
-                      {label}
-                    </span>
-
-                    {selected && (
-                      <CheckCircle
-                        size={17}
-                        className={
-                          styles.checkIcon
-                        }
-                      />
-                    )}
-                  </button>
-                );
-              }
-            )}
+            {paymentMethods.map(({ id, icon, label }) => (
+              <button
+                type="button"
+                key={id}
+                className={`${styles.paymentItem} ${
+                  payment === id ? styles.selected : ""
+                }`}
+                onClick={() => setPayment(id)}
+              >
+                <span className={styles.paymentIcon}>{icon}</span>
+                <span className={styles.paymentLabel}>{label}</span>
+                {payment === id && (
+                  <CheckCircle size={17} className={styles.checkIcon} />
+                )}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* =================================
-            PROMO
-        ================================== */}
-        <div className={styles.promo}>
-          <Gift size={18} />
-
-          <input
-            type="text"
-            placeholder="Add promo code"
-          />
-
-          <button type="button">
-            Apply
-          </button>
-        </div>
-
-        {/* =================================
-            CONFIRM
-        ================================== */}
         <button
           type="button"
           className={styles.confirmButton}
-          onClick={() =>
-            navigate("/searching-captain")
-          }
+          onClick={handleConfirm}
+          disabled={loading}
         >
           <Shield size={18} />
-
-          Confirm Ride — ₹229
+          {loading ? "Booking..." : `Confirm Ride — ₹${total}`}
         </button>
       </main>
     </div>

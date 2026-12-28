@@ -1,111 +1,117 @@
-import { useNavigate } from "react-router-dom";
-import {
-  ChevronLeft,
-  Zap,
-} from "lucide-react";
+import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { ChevronLeft, Zap } from "lucide-react";
 
 import CityMap from "../Auth/components/CityMap/CityMap";
 import styles from "./RoutePreview.module.scss";
 import { useTheme } from "../../context/useTheme";
+import axiosApi from "../../api/api";
+import { setFare } from "../../redux/slices/rideSlice";
+
+// "Madhyamgram, West Bengal" -> "Madhyamgram"
+const firstWord = (address = "") => address.split(/[\s,]+/)[0];
 
 const RoutePreview = () => {
   const navigate = useNavigate();
-  const {theme} = useTheme();
+  const dispatch = useDispatch();
+  const { theme } = useTheme();
+  const [loading, setLoading] = useState(false);
+
+  const { pickup, destination, distance, duration } = useSelector(
+    (state) => state.ride,
+  );
+
+  // Redux is empty after a page refresh, so go back to search
+  if (!pickup || !destination || !distance || !duration) {
+    return <Navigate to="/destination-search" replace />;
+  }
+
+  const distanceInKm = distance.text; 
+  const durationInMin = duration.text; 
+
+  const handleSelectRide = async () => {
+    try {
+      setLoading(true);
+
+      const { data } = await axiosApi.post("/ride/ride/get-fare", {
+        pickup: pickup.address,
+        destination: destination.address,
+      });
+
+      dispatch(setFare(data.fare));
+      navigate("/ride-types");
+    } catch (error) {
+      console.error("Fare failed:", error);
+      alert("Could not get the fare");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={styles.container}>
-      {/* =====================================
-          FULL SCREEN MAP
-      ====================================== */}
       <div className={styles.map}>
-        <CityMap
-          theme={theme}
-          variant="route"
-        />
+        <CityMap theme={theme} variant="route" />
       </div>
 
-      {/* =====================================
-          BACK BUTTON
-      ====================================== */}
       <div className={styles.topControls}>
         <button
           type="button"
           className={styles.backButton}
-          onClick={() =>
-            navigate("/destination-search")
-          }
+          onClick={() => navigate("/destination-search")}
+          aria-label="Go back"
         >
           <ChevronLeft size={20} />
         </button>
       </div>
 
-      {/* =====================================
-          PICKUP LABEL
-      ====================================== */}
       <div className={styles.pickupLabel}>
         <div className={styles.mapLabel}>
-          📍 Pickup: Connaught Place
+          📍 Pickup: {firstWord(pickup.address)}
         </div>
       </div>
 
-      {/* =====================================
-          DESTINATION LABEL
-      ====================================== */}
       <div className={styles.destinationLabel}>
         <div className={styles.destinationBadge}>
-          🏁 India Gate
+          🏁 {firstWord(destination.address)}
         </div>
       </div>
 
-      {/* =====================================
-          BOTTOM SHEET
-      ====================================== */}
       <div className={styles.bottomSheet}>
-        {/* Handle */}
         <div className={styles.handleWrapper}>
           <div className={styles.handle} />
         </div>
 
         <div className={styles.sheetContent}>
-          {/* Route heading */}
           <div className={styles.routeHeader}>
             <p>Route</p>
 
             <h2>
-              Connaught Pl → India Gate
+              {firstWord(pickup.address)} → {firstWord(destination.address)}
             </h2>
           </div>
 
-          {/* Route stats */}
           <div className={styles.stats}>
             <div className={styles.stat}>
-              <strong>3.4</strong>
-              <span>km</span>
+              <h5>Distance</h5>
+              <strong>{distanceInKm}</strong>
             </div>
 
             <div className={styles.stat}>
-              <strong>12</strong>
-              <span>min ETA</span>
-            </div>
-
-            <div className={styles.stat}>
-              <strong className={styles.fare}>
-                ₹149
-              </strong>
-              <span>est. fare</span>
+              <h5>Duration</h5>
+              <strong>{durationInMin}</strong>
             </div>
           </div>
 
-          {/* Select Ride */}
           <button
             type="button"
             className={styles.primaryButton}
-            onClick={() =>
-              navigate("/ride-types")
-            }
+            onClick={handleSelectRide}
+            disabled={loading}
           >
             <Zap size={18} />
-            Select Ride Type
+            {loading ? "Getting fare..." : "Select Ride Type"}
           </button>
         </div>
       </div>

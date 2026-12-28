@@ -23,9 +23,9 @@ const DestinationSearch = () => {
   const [destination, setDestination] = useState("");
 
   const [activeField, setActiveField] = useState("pickup");
-  const [query, setQuery] = useState(""); // text being searched
-  const [suggestions, setSuggestions] = useState([]); // empty at start
-  const [status, setStatus] = useState("idle"); // idle | loading | done | error
+  const [query, setQuery] = useState(""); 
+  const [suggestions, setSuggestions] = useState([]); 
+  const [status, setStatus] = useState("idle"); 
   const [submitting, setSubmitting] = useState(false);
 
   const resetSearch = () => {
@@ -63,7 +63,7 @@ const DestinationSearch = () => {
         setSuggestions([...new Set(response.data.suggestions)]);
         setStatus("done");
       } catch (error) {
-        if (controller.signal.aborted) return; // user typed again
+        if (controller.signal.aborted) return; 
 
         console.error("Suggestions failed:", error);
         setStatus("error");
