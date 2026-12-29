@@ -42,6 +42,10 @@ const ConfirmRide = () => {
         pickup: pickup.address,
         destination: destination.address,
         vehicleType,
+        pickupLat: pickup.lat,
+        pickupLng: pickup.lng,
+        destinationLat: destination.lat,
+        destinationLng: destination.lng,
       });
 
       dispatch(setCurrentRide(data));

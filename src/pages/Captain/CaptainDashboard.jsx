@@ -3,10 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Car, DollarSign, Star } from "lucide-react";
 
-import RouteMap from "../Map/RouteMap";
+import LiveLocationMap from "../Map/LiveLocationMap";
 import CaptainNav from "./components/CaptainNav";
-import LocationSearch from "./components/LocationSearch";
-import { setOnline } from "../../redux/slices/captainSlice";
+import { setCaptainLocation, setOnline } from "../../redux/slices/captainSlice";
 import styles from "./CaptainDashboard.module.scss";
 
 const stats = [
@@ -35,20 +34,18 @@ const CaptainDashboard = () => {
 
   const getSubtitle = () => {
     if (!online) return "Not accepting rides";
-    if (!location) return "Set your location to get rides";
+    if (!location) return "Getting your location...";
     return "Ready to accept rides";
   };
 
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <RouteMap
-          pickup={{ lat: 12.9716, lng: 77.5946 }}
-          destination={{ lat: 12.9352, lng: 77.6245 }}
+        <LiveLocationMap
+          onChange={(place) => dispatch(setCaptainLocation(place))}
         />
       </div>
 
-      {/* online status + current location */}
       <div className={styles.statusWrapper}>
         <div className={styles.statusCard}>
           <div className={styles.statusInfo}>
@@ -83,8 +80,6 @@ const CaptainDashboard = () => {
             />
           </button>
         </div>
-
-        <LocationSearch />
       </div>
 
       <div className={styles.bottomPanel}>

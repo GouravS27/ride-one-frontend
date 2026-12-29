@@ -7,20 +7,24 @@ import {
   Navigation,
   Search,
 } from "lucide-react";
+import { useDispatch } from "react-redux";
 
-import RouteMap from "../Map/RouteMap";
+import LiveLocationMap from "../Map/LiveLocationMap";
 import styles from "./RiderHome.module.scss";
 import taxiIcon from "../../assets/taxi.svg";
+import { setPickup } from "../../redux/slices/rideSlice";
 
 const RiderHome = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <RouteMap
-          pickup={{ lat: 12.9716, lng: 77.5946 }}
-          destination={{ lat: 12.9352, lng: 77.6245 }}
+        <LiveLocationMap
+          onChange={({ address, lat, lng }) =>
+            dispatch(setPickup({ address, lat, lng }))
+          }
         />
       </div>
 

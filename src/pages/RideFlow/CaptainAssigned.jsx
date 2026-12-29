@@ -28,8 +28,14 @@ const CaptainAssigned = () => {
     <div className={styles.container}>
       <div className={styles.map}>
         <RouteMap
-          pickup={{ lat: 12.9716, lng: 77.5946 }}
-          destination={{ lat: 12.9352, lng: 77.6245 }}
+          pickup={{
+            lat: ride.pickupLat ?? 12.9716,
+            lng: ride.pickupLng ?? 77.5946,
+          }}
+          destination={{
+            lat: ride.destinationLat ?? 12.9352,
+            lng: ride.destinationLng ?? 77.6245,
+          }}
         />
       </div>
 

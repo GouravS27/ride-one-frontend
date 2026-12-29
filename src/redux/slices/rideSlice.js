@@ -24,6 +24,9 @@ const rideSlice = createSlice({
       state.vehicleType = null;
       state.currentRide = null;
     },
+    setPickup: (state, action) => {
+      state.pickup = action.payload;
+    },
     setFare: (state, action) => {
       state.fare = action.payload;
     },
@@ -43,6 +46,7 @@ const rideSlice = createSlice({
 
 export const {
   setTrip,
+  setPickup,
   setFare,
   setVehicleType,
   setCurrentRide,

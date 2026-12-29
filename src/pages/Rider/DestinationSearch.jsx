@@ -1,19 +1,22 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ChevronLeft, MapPin, Navigation } from "lucide-react";
 
 import axiosApi from "../../api/api";
-import { setTrip } from "../../redux/slices/rideSlice";
+import { setPickup, setTrip } from "../../redux/slices/rideSlice";
 
 import styles from "./DestinationSearch.module.scss";
 
 const DestinationSearch = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const savedPickup = useSelector((state) => state.ride.pickup);
 
-  const [pickupLocation, setPickupLocation] = useState("");
+  const [pickupLocation, setPickupLocation] = useState(
+    savedPickup?.address || "",
+  );
   const [destination, setDestination] = useState("");
 
   const [activeField, setActiveField] = useState("pickup");
@@ -21,6 +24,42 @@ const DestinationSearch = () => {
   const [suggestions, setSuggestions] = useState([]);
   const [status, setStatus] = useState("idle");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (savedPickup?.address) return;
+    if (!navigator.geolocation) return;
+
+    let active = true;
+
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        try {
+          const { data } = await axiosApi.post("/map/map/reverse-geocode", {
+            lat: coords.latitude,
+            lng: coords.longitude,
+          });
+
+          if (!active) return;
+          setPickupLocation(data.address);
+          dispatch(
+            setPickup({
+              address: data.address,
+              lat: data.lat ?? coords.latitude,
+              lng: data.lng ?? coords.longitude,
+            }),
+          );
+        } catch (error) {
+          console.error("Current pickup lookup failed:", error);
+        }
+      },
+      (error) => console.error("Pickup geolocation failed:", error),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
+    );
+
+    return () => {
+      active = false;
+    };
+  }, [dispatch, savedPickup?.address]);
 
   const resetSearch = () => {
     setQuery("");
@@ -85,11 +124,18 @@ const DestinationSearch = () => {
     try {
       setSubmitting(true);
 
+      const hasExactPickup =
+        savedPickup?.address === pickupLocation.trim() &&
+        typeof savedPickup.lat === "number" &&
+        typeof savedPickup.lng === "number";
+
       const { data } = await axiosApi.post(
         "/map/map/get-distance-time",
         {
           origin: pickupLocation.trim(),
           destination: destination.trim(),
+          originLat: hasExactPickup ? savedPickup.lat : undefined,
+          originLng: hasExactPickup ? savedPickup.lng : undefined,
         }
       );
 
