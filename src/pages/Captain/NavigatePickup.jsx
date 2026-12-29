@@ -3,12 +3,12 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigation, PhoneCall, MessageSquare } from "lucide-react";
 
-import CityMap from "../Auth/components/CityMap/CityMap";
+import RouteMap from "../Map/RouteMap";
 import axiosApi from "../../api/api";
 import { setActiveRide } from "../../redux/slices/captainSlice";
 import styles from "./NavigatePickup.module.scss";
 
-const NavigatePickupScreen = ({ theme }) => {
+const NavigatePickupScreen = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { activeRide: ride, location } = useSelector((state) => state.captain);
@@ -61,7 +61,10 @@ const NavigatePickupScreen = ({ theme }) => {
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <CityMap theme={theme} variant="captain" />
+        <RouteMap
+          pickup={{ lat: 12.9716, lng: 77.5946 }}
+          destination={{ lat: 12.9352, lng: 77.6245 }}
+        />
       </div>
 
       <div className={styles.topBar}>

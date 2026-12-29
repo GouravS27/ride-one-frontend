@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Car, DollarSign, Star } from "lucide-react";
 
-import CityMap from "../Auth/components/CityMap/CityMap";
+import RouteMap from "../Map/RouteMap";
 import CaptainNav from "./components/CaptainNav";
 import LocationSearch from "./components/LocationSearch";
 import { setOnline } from "../../redux/slices/captainSlice";
@@ -21,7 +21,7 @@ const quickStats = [
   { label: "Cancelled", value: "2%" },
 ];
 
-const CaptainDashboard = ({ theme }) => {
+const CaptainDashboard = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { online, location, incomingRide } = useSelector(
@@ -42,7 +42,10 @@ const CaptainDashboard = ({ theme }) => {
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <CityMap theme={theme} variant="home" />
+        <RouteMap
+          pickup={{ lat: 12.9716, lng: 77.5946 }}
+          destination={{ lat: 12.9352, lng: 77.6245 }}
+        />
       </div>
 
       {/* online status + current location */}

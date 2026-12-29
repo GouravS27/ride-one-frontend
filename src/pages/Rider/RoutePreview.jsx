@@ -3,9 +3,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ChevronLeft, Zap } from "lucide-react";
 
-import CityMap from "../Auth/components/CityMap/CityMap";
+import RouteMap from "../Map/RouteMap";
 import styles from "./RoutePreview.module.scss";
-import { useTheme } from "../../context/useTheme";
 import axiosApi from "../../api/api";
 import { setFare } from "../../redux/slices/rideSlice";
 
@@ -15,7 +14,6 @@ const firstWord = (address = "") => address.split(/[\s,]+/)[0];
 const RoutePreview = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { theme } = useTheme();
   const [loading, setLoading] = useState(false);
 
   const { pickup, destination, distance, duration } = useSelector(
@@ -52,7 +50,7 @@ const RoutePreview = () => {
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <CityMap theme={theme} variant="route" />
+        <RouteMap pickup={pickup} destination={destination} />
       </div>
 
       <div className={styles.topControls}>
@@ -64,18 +62,6 @@ const RoutePreview = () => {
         >
           <ChevronLeft size={22} />
         </button>
-      </div>
-
-      <div className={styles.pickupLabel}>
-        <div className={styles.mapLabel}>
-          📍 Pickup: {firstWord(pickup.address)}
-        </div>
-      </div>
-
-      <div className={styles.destinationLabel}>
-        <div className={styles.destinationBadge}>
-          🏁 {firstWord(destination.address)}
-        </div>
       </div>
 
       <div className={styles.bottomSheet}>

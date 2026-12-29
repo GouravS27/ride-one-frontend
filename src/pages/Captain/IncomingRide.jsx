@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Check, X } from "lucide-react";
 import { motion } from "framer-motion";
 
-import CityMap from "../Auth/components/CityMap/CityMap";
+import RouteMap from "../Map/RouteMap";
 import axiosApi from "../../api/api";
 import {
   setActiveRide,
@@ -12,7 +12,7 @@ import {
 } from "../../redux/slices/captainSlice";
 import styles from "./IncomingRide.module.scss";
 
-const IncomingRide = ({ theme = "dark" }) => {
+const IncomingRide = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const ride = useSelector((state) => state.captain.incomingRide);
@@ -97,7 +97,10 @@ const IncomingRide = ({ theme = "dark" }) => {
       </div>
 
       <div className={styles.mapWrapper}>
-        <CityMap theme={theme} variant="pickup" />
+        <RouteMap
+          pickup={{ lat: 12.9716, lng: 77.5946 }}
+          destination={{ lat: 12.9352, lng: 77.6245 }}
+        />
       </div>
 
       <div className={styles.content}>

@@ -4,15 +4,13 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Car, X } from "lucide-react";
 
-import CityMap from "../Auth/components/CityMap/CityMap";
+import RouteMap from "../Map/RouteMap";
 import styles from "./SearchCaptain.module.scss";
-import { useTheme } from "../../context/useTheme";
 
 const vehicleNames = { motorcycle: "Bike", auto: "Auto", car: "Car" };
 
 const SearchCaptain = () => {
   const navigate = useNavigate();
-  const { theme } = useTheme();
   const ride = useSelector((state) => state.ride.currentRide);
   const status = ride?.status;
 
@@ -26,7 +24,10 @@ const SearchCaptain = () => {
   return (
     <div className={styles.container}>
       <div className={styles.map}>
-        <CityMap theme={theme} variant="pickup" />
+        <RouteMap
+          pickup={{ lat: 12.9716, lng: 77.5946 }}
+          destination={{ lat: 12.9352, lng: 77.6245 }}
+        />
       </div>
 
       <div className={styles.searchAnimation}>
